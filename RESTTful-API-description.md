@@ -147,6 +147,18 @@ The following diagram illustrates the relationships between these entities.
 ---
 
 ## API uses
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+</summary>
+
+<bloquote>
+Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
+</bloquote>
+
+</details>
+
+---
 
 Clients:
 
@@ -159,8 +171,6 @@ An internal analytics service leverages the same API to collect revenue data, ro
 Additionally, an internal procurement service uses the API to access flight-specific demand forecasts and seat occupancy trends, enabling predictive fuel ordering based on actual and projected passenger volumes. This service also operates as a machine-to-machine component, using API data to optimize supply chain operations.
 
 ---
-
-:pencil2: *Write your text here*
 
 
 
