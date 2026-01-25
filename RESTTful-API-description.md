@@ -78,6 +78,7 @@ Within this larger ecosystem, the Flight Booking API is solely responsible for *
 * **Inventory Management:** Ensuring that the number of tickets sold never exceeds the physical capacity of the specific plane model assigned to a flight.
 * **Booking Lifecycle:** Enforcing rules such as the "1-hour free reservation" window and the "48-hour cancellation policy" prior to departure.
 * **Resource Access:** Managing authentication and authorization, ensuring that only Administrators can modify flight schedules or assign crew, while Customers are restricted to managing their own bookings.
+* **Flight Search Engine:** Providing query capabilities that allow users to discover flights by **City** or **Airport**, filtering results by date and real-time seat availability.
 
 By abstracting these complex business rules behind a clean RESTful interface, the API allows any authorized client application to build flight booking features without needing to understand the underlying complexities of fleet management or capacity calculations.
 
