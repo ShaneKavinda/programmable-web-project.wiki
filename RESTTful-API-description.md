@@ -67,7 +67,7 @@ The main functionality of this API is to expose endpoints that allow users to se
 ### The Larger Ecosystem
 This API is designed to operate as the backend component of a larger, distributed **Travel Management Architecture**. While this project focuses specifically on the **Booking and Inventory API**, in a real-world production environment, this API would interact with several other imaginary components:
 
-* **Client Applications:** A Web Frontend (React) that consume this API to present a user interface to customers.
+* **Client Applications:** Web Frontends (e.g., React) and Mobile Apps that would consume this API to present a user interface to customers.
 * **Payment Gateway Service:** An external system (like MobilePay or PayPal) responsible for processing credit card transactions. Our API delegates the actual payment processing and listens only for transaction success/failure callbacks.
 * **Notification Service:** A dedicated component responsible for sending booking confirmations via Email or SMS.
 * **Global Distribution System (GDS):** An external interface that allows third-party travel aggregators (like Skyscanner or Expedia) to query our flight availability.
