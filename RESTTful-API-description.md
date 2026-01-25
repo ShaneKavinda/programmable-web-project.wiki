@@ -94,16 +94,16 @@ This section is important because it outlines the concepts that you will later i
 ---
 
 ## API uses
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
-</bloquote>
+Clients:
 
-</details>
+A web application is provided to passengers, allowing them to browse available flights, view real-time ticket prices, and reserve seats with personalized meal preferences. This frontend client directly consumes the airline’s API to retrieve current pricing, seat availability, and meal options, enabling users to make informed booking decisions in real time.
+
+Services:
+
+An internal analytics service leverages the same API to collect revenue data, route profitability, and seat utilization metrics. Using this information, the service performs automated analysis to identify high-performing routes and capacity constraints, supporting financial planning and operational decisions. This is a machine-to-machine service that operates behind the scenes to drive data-driven decision-making.
+
+Additionally, an internal procurement service uses the API to access flight-specific demand forecasts and seat occupancy trends, enabling predictive fuel ordering based on actual and projected passenger volumes. This service also operates as a machine-to-machine component, using API data to optimize supply chain operations.
 
 ---
 
