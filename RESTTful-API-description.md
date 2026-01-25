@@ -180,9 +180,12 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-
-
-:pencil2: Tuukka's part
+A similarly functioning API to our Flight Booking System would be Amadeus for Developers Travel API. This travel API allows you to access information from over 400 airlines as well as 150,000 hotels and 300,000 tours & activities. The information accessed through the API can be used to develop variety of travel related applications.
+Similarly to our Flight Booking System Web API, Amadeus API offers functionality to search flight offerings by cities or airports. The flights can also be filtered by departure and arrival dates. Seating arrangements for different flights can be tracked through the API, which will handle parameters such as seat capacities for different airframes and ensure that ticket reservations for a given flight never exceed the seating capacity in each of the seating classes.
+Amadeus API also supports similar bookings and transactions -functionality to our API. Through Amadeus, reservations for tickets can be made, tracked and cancelled. Apart from reservation functions Amadeus also offers full functionality to integrate external payment systems. This external payment functionality has been left out on our Flight Booking System API as the scope of the API is focused primarily on the Booking and Inventory API.
+Amadeus APIs are classified as REST APIs and use JSON (JavaScript Object Notation) as data format. This information is provided as part of the API descriptions. Amadeus REST APIs can also be classified as CRUD-style, due to operating with HTTP methods such as POST, GET and DELETE. These methods can be seen through examples given in the Amadeus for Developers GitHub page (Source: [amadeus4dev/amadeus-python: Python library for the Amadeus Self-Service travel APIs](https://github.com/amadeus4dev/amadeus-python/tree/master)).
+Travogram could be used as a great example client who is using Amadeus APIs (Site: [Travogram - Social Travel Planning & Sharing App](https://www.travogram.com/)). On its website, Travogram describes itself as “AI-powered super app where travelers discover, plan, book and post epic trips”. Its core function is allowing people to share and be inspired by real life trips that have been logged into Travogram. Shared trips can be used as templates for future trip bookings by users of the service.
+Travograms use of Amadeus APIs has been documented in a case study made by Amadeus (source: [Travel Share App: Trip Itinerary and Experiences, Travogram | Amadeus for Developers](https://developers.amadeus.com/blog/travel-experience-sharing-travogram)). This case study states Travogram using both the Enterprise Flights as well as Enterprice Hotel APIs. Travogram uses these two APIs to achieve an efficient booking engine, which allows people to share the content of their trip, including flight and hotel data, with others.
 
 ---
 
