@@ -208,8 +208,8 @@ Travograms use of Amadeus APIs has been documented in a case study made by Amade
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+| Overall system architecture document part | Can Baturlar | 5 hours |
+| Main concepts and relations document part | Can Baturlar | 5 hours |
+| System Relational Diagram | Can Baturlar, Shane Dalumura, Tuukka Palovaara | 10 hours |
 |||| 
 |||| 
