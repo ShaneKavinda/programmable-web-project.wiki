@@ -60,7 +60,26 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The **Flight Booking System Web API** is a RESTful interface designed to manage the core business logic of a commercial airline or travel agency. It serves as the central engine for managing flight inventories, processing reservations, and handling passenger ticketing.
+
+The main functionality of this API is to expose endpoints that allow users to search for flights between cities or specific airports, view real-time seat availability across different travel classes (Economy, Business), and manage the lifecycle of a booking from initial reservation to final confirmation or cancellation. Additionally, the API provides administrative capabilities for managing the fleet (planes), scheduling flights, and assigning crew members.
+
+### The Larger Ecosystem
+This API is designed to operate as the backend component of a larger, distributed **Travel Management Architecture**. While this project focuses specifically on the **Booking and Inventory API**, in a real-world production environment, this API would interact with several other imaginary components:
+
+* **Client Applications:** A Web Frontend (React) that consume this API to present a user interface to customers.
+* **Payment Gateway Service:** An external system (like MobilePay or PayPal) responsible for processing credit card transactions. Our API delegates the actual payment processing and listens only for transaction success/failure callbacks.
+* **Notification Service:** A dedicated component responsible for sending booking confirmations via Email or SMS.
+* **Global Distribution System (GDS):** An external interface that allows third-party travel aggregators (like Skyscanner or Expedia) to query our flight availability.
+
+### API Responsibilities
+Within this larger ecosystem, the Flight Booking API is solely responsible for **data consistency and domain logic**. It acts as the "Source of Truth" for:
+
+* **Inventory Management:** Ensuring that the number of tickets sold never exceeds the physical capacity of the specific plane model assigned to a flight.
+* **Booking Lifecycle:** Enforcing rules such as the "1-hour free reservation" window and the "48-hour cancellation policy" prior to departure.
+* **Resource Access:** Managing authentication and authorization, ensuring that only Administrators can modify flight schedules or assign crew, while Customers are restricted to managing their own bookings.
+
+By abstracting these complex business rules behind a clean RESTful interface, the API allows any authorized client application to build flight booking features without needing to understand the underlying complexities of fleet management or capacity calculations.
 
 ---
 
@@ -89,7 +108,40 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The Flight Booking API manages a set of real-world concepts related to commercial air travel. These concepts define the interactions between people, physical locations, aircraft, and the schedule.
+
+**Users and Roles**
+The system interacts with **Users**. A User represents a person with an account in the system. Users are categorized into two types: **Customers**, who search for and book flights, and **Admins**, who manage the system's inventory.
+
+**Locations and Routes**
+The world is organized into **Cities**. Each City contains one or more **Airports** (for example, a major city might have multiple terminals). These Airports serve as the fixed points for travel.
+
+**Fleet and Configuration**
+The airline operates a fleet of physical **Planes**. Each Plane is a unique physical asset identified by its registration and model. Crucially, a Plane is configured with specific **Plane Classes** (such as Economy or Business). A Plane Class defines the "static" limits of the aircraft, such as the total capacity (number of seats), row numbers, and baggage allowance for that specific tier.
+
+**The Schedule**
+A **Flight** represents a scheduled event. It links a specific **Plane** to a specific **Origin Airport** and **Destination Airport** for a set departure and arrival time. A Flight essentially "activates" a Plane for a specific journey.
+* A City may have 0 or more Airports.
+* An Airport may be the origin or destination for 0 or more Flights.
+* A Plane may be assigned to 0 or more Flights over time.
+
+**Bookings and Transactions**
+A User can create a **Booking** to secure their travel. A Booking acts as a "transaction folder" that tracks the payment status (`RESERVED` vs `CONFIRMED`) and the total price.
+A Booking contains one or more **Tickets**. A Ticket represents the right of a single specific passenger to fly. Each Ticket is linked to a specific Flight and occupies exactly one seat in a specific **Plane Class**.
+* A User can have 0 or more Bookings.
+* A Booking must contain at least 1 Ticket.
+* The number of confirmed Tickets for a specific Plane Class cannot exceed that Class's capacity.
+
+**Crew Management**
+The system also tracks **Crew** members (Pilots, Flight Attendants). Crew members are distinct from Users and are assigned to work on Flights.
+* A Flight may have multiple Crew members assigned to it.
+* A Crew member may be assigned to 0 or more Flights.
+
+### Conceptual Diagram
+
+The following diagram illustrates the relationships between these entities.
+
+![Flight System Diagram](uploads/flight-system-diagram-relations.png)
 
 ---
 
