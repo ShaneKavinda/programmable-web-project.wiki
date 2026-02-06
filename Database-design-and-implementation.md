@@ -172,6 +172,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |:-------------------------:|:--------------:|:------------------:|
 | Database Design Wiki Page |  Can Baturlar  |      4 hours       | 
 |  Database Design Diagram  | Can Baturlar, Shane Dalumura, Tuukka Palovaara  |      3 hours       | 
-|                           |                |                    | 
+|  Database implementation  | Shane Dalumura, Tuukka Palovaara |    4 hours     | 
 |                           |                |                    | 
 |                           |                |                    | 
