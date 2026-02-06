@@ -86,7 +86,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |       lastName        |    varchar     |           Not Null            |       User's last name        |           -           |           -           | 
 |         email         |    varchar     |           Not Null            |     User's email address      |        Unique         |           -           | 
 |     password_hash     |    varchar     |           Not Null            |    Hashed password string     |           -           |           -           | 
-|         role          |    varchar     |      'admin', 'customer'      |    User's permission level    |           -           |           -           | 
+|         role          |     enum       |      'admin', 'customer'      |    User's permission level    |           -           |           -           | 
 |      created_at       |   timestamp    |               -               |     Account creation date     |           -           |           -           | 
 |      updated_at       |   timestamp    |               -               |     Account updated date      |           -           |           -           | 
 
@@ -97,7 +97,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |          id           |      UUID      |                  -                   |  Unique booking identifier   |      Primary key      |             -             | 
 |        user_id        |      UUID      |                  -                   |    User who made booking     |           -           |  Foreign Key to users.id  | 
 |       flight_id       |      UUID      |                  -                   |      The flight booked       |           -           | Foreign Key to flights.id | 
-|        status         |    varchar     | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
+|        status         |    enum     | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
 |      created_at       |   timestamp    |                  -                   |    Booking creation date     |           -           |             -             | 
 |      updated_at       |   timestamp    |                  -                   |     Booking updated date     |           -           |             -             | 
 
@@ -124,7 +124,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   | 
 | destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     | 
 |       base_price       |    decimal     |                  -                  |  Starting price for ticket   |           -           |             -              | 
-|         status         |    varchar     | 'scheduled', 'delayed', 'cancelled' |    Current flight status     |           -           |             -              | 
+|         status         |    enum     | 'scheduled', 'delayed', 'cancelled' |    Current flight status     |           -           |             -              | 
 |       created_at       |   timestamp    |                  -                  |  Flight data creation date   |           -           |             -              | 
 |       updated_at       |   timestamp    |                  -                  |   Flight data updated date   |           -           |             -              | 
 
