@@ -131,7 +131,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |       updated_at       |   timestamp    |                  -                  |   Flight data updated date   |           -           |             -              | 
 
 ## Database Diagram
-![Flight System Database Diagram](uploads/flight_system_db_final.png)
+![Flight System Database Diagram](uploads/flight_booking_system_final.png)
 
 ---
 
