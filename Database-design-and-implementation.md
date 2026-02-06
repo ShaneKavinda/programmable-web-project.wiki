@@ -92,16 +92,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |      created_at       |   timestamp    |               -               |     Account creation date     |           -           |           -           | 
 |      updated_at       |   timestamp    |               -               |     Account updated date      |           -           |           -           | 
 
-### Cities Table
-|       **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |       **Links**       |
-|:---------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:---------------------:|
-| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... | keys and foreign keys |
-|          id           |      UUID      |               -               |    Unique city identifier    |      Primary key      |           -           | 
-|         name          |    varchar     |               -               |       Name of the city       |           -           |           -           | 
-|        country        |    varchar     |               -               |         Country name         |           -           |           -           | 
-|      created_at       |   timestamp    |               -               |      City creation date      |           -           |           -           | 
-|      updated_at       |   timestamp    |               -               |      City updated date       |           -           |           -           | 
-
 ### Bookings Table
 |       **Name**        |    **Type**    |           **Restrictions**           |       **Description**        |  **Characteristics**  |         **Links**         |
 |:---------------------:|:--------------:|:------------------------------------:|:----------------------------:|:---------------------:|:-------------------------:|
@@ -112,17 +102,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |        status         |    varchar     | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
 |      created_at       |   timestamp    |                  -                   |    Booking creation date     |           -           |             -             | 
 |      updated_at       |   timestamp    |                  -                   |     Booking updated date     |           -           |             -             | 
-
-### Airports Table
-|       **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |        **Links**         |
-|:---------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:------------------------:|
-| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... |  keys and foreign keys   |
-|          id           |      UUID      |               -               |  Unique airport identifier   |      Primary key      |            -             | 
-|         name          |    varchar     |               -               |   Full name of the airport   |           -           |            -             | 
-|         code          |   varchar(3)   |      3 letters (Ex: HEL)      |      IATA airport code       |           -           |            -             | 
-|        city_id        |      UUID      |               -               |   ID of the city location    |           -           | Foreign Key to cities.id | 
-|      created_at       |   timestamp    |               -               |    Airport creation date     |           -           |            -             | 
-|      updated_at       |   timestamp    |               -               |     Airport updated date     |           -           |            -             | 
 
 ### Tickets Table
 |        **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |         **Links**          |
@@ -152,49 +131,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |       created_at       |   timestamp    |                  -                  |  Flight data creation date   |           -           |             -              | 
 |       updated_at       |   timestamp    |                  -                  |   Flight data updated date   |           -           |             -              | 
 
-
-### Plane_classes Table
-|       **Name**        |    **Type**    |       **Restrictions**        |         **Description**         |  **Characteristics**  |        **Links**         |
-|:---------------------:|:--------------:|:-----------------------------:|:-------------------------------:|:---------------------:|:------------------------:|
-| Name of the attribute | Attribute type | Values that the type can take |  Description of the attribute   | Uniquenes, default... |  keys and foreign keys   |
-|          id           |      UUID      |               -               |     Unique class config ID      |      Primary key      |            -             | 
-|       plane_id        |      UUID      |               -               | The plane this class belongs to |           -           | Foreign Key to planes.id | 
-|      class_name       |    varchar     |     'Economy', 'Business'     |     Name of the class tier      |           -           |            -             | 
-|   price_multiplier    |    decimal     |               -               |    Multiplier for base price    |           -           |            -             | 
-| baggage_allowance_kg  |    integer     |               -               |    Max weight per passenger     |           -           |            -             | 
-|      seat_config      |      enum      |               -               |       Grid layout for UI        |           -           |            -             | 
-|      created_at       |   timestamp    |               -               |  Plane class data created date  |           -           |            -             | 
-|      updated_at       |   timestamp    |               -               |  Plane class data updated date  |           -           |            -             | 
-
-### Planes Table
-|       **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |       **Links**       |
-|:---------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:---------------------:|
-| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... | keys and foreign keys |
-|          id           |      UUID      |               -               |   Unique plane identifier    |      Primary Key      |           -           | 
-|         model         |    varchar     |               -               |    Model of the aircraft     |           -           |           -           | 
-|     manufacturer      |    varchar     |               -               | Company that built the plane |           -           |           -           | 
-|      total_seats      |    integer     |               -               |   Total passenger capacity   |           -           |           -           | 
-|      created_at       |   timestamp    |               -               |   Plane data creation date   |           -           |           -           | 
-|      updated_at       |   timestamp    |               -               |   Plane data updated date    |           -           |           -           | 
-
-
-### Crew Table
-|       **Name**        |    **Type**    |           **Restrictions**            |       **Description**        |  **Characteristics**  |       **Links**       |
-|:---------------------:|:--------------:|:-------------------------------------:|:----------------------------:|:---------------------:|:---------------------:|
-| Name of the attribute | Attribute type |     Values that the type can take     | Description of the attribute | Uniquenes, default... | keys and foreign keys |
-|          id           |      UUID      |                   -                   | Unique table data identifier |      Primary key      |           -           | 
-|         name          |    varchar     |                   -                   | Full name of the crew member |           -           |           -           | 
-|         role          |    varchar     |   'Pilot', 'Co-Pilot', 'Attendant'    |          Job title           |           -           |           -           | 
-|    license_number     |    varchar     |                   -                   |       Certification ID       |        Unique         |           -           | 
-|      created_at       |   timestamp    |               -               |   Crew data creation date    |           -           |           -           | 
-|      updated_at       |   timestamp    |               -               |    Crew data updated date    |           -           |           -           | 
-
-### Flight_crew_assignments Table (junction table)
-|       **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |         **Links**         |
-|:---------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:-------------------------:|
-| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... |   keys and foreign keys   |
-|       flight_id       |      UUID      |               -               |     The assigned flight      |           -           | Foreign Key to flights.id | 
-|        crew_id        |      UUID      |               -               |   The assigned crew member   |           -           |  Foreign Key to crew.id   |
 ## Database Diagram
 ![Flight System Database Diagram](uploads/flight_system_db_final.png)
 
