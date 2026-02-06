@@ -123,8 +123,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | Name of the attribute  | Attribute type |    Values that the type can take    | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
 |           id           |      UUID      |                  -                  |   Unique flight identifier   |      Primary key      |             -              | 
 |      flight_code       |    varchar     |                  -                  |       Code (Ex: AY123)       |           -           |             -              | 
-|   origin_airport_id    |    varchar     |                  -                  |      Departure location      |           -           |             -   | 
-| destination_airport_id |    varchar     |                  -                  |       Arrival location       |           -           |             -     | 
+|   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   | 
+| destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     | 
 |        plane_id        |    varchar     |                  -                  |   Aircraft used for flight   |           -           |             -   | 
 |       base_price       |    decimal     |                  -                  |  Starting price for ticket   |           -           |             -              | 
 |         status         |    varchar     | 'scheduled', 'delayed', 'cancelled' |    Current flight status     |           -           |             -              | 
