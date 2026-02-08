@@ -110,7 +110,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |     passenger_name     |    varchar     |               -               |      Name on the ticket      |           -           |             -              | 
 | passenger_passport_num |    varchar     |               -               |    Passenger ID document     |           -           |             -              | 
 |      seat_number       |    varchar     |               -               |   Assigned seat (Ex: 12A)    |           -           |             -              | 
-|        class_id        |      enum      |    'ECONOMY', 'BUSINESS'      |   Class tier for a ticket    |           -           |             -          | 
+|        class_id        |      enum      |'ECONOMY', 'BUSINESS', 'FIRST' |   Class tier for a ticket    |           -           |             -          | 
 |         price          |    decimal     |               -               |     Price of the ticket      |           -           |             -              | 
 |       created_at       |   timestamp    |               -               |     Ticket creation date     |           -           |             -              | 
 |       updated_at       |   timestamp    |               -               |     Ticket updated date      |           -           |             -              | 
