@@ -97,7 +97,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |          id           |      UUID      |                  -                   |  Unique booking identifier   |      Primary key      |             -             | 
 |        user_id        |      UUID      |                  -                   |    User who made booking     |           -           |  Foreign Key to users.id  | 
 |       flight_id       |      UUID      |                  -                   |      The flight booked       |           -           | Foreign Key to flights.id | 
-|        status         |    enum     | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
+|        status         |    enum        | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
 |      created_at       |   timestamp    |                  -                   |    Booking creation date     |           -           |             -             | 
 |      updated_at       |   timestamp    |                  -                   |     Booking updated date     |           -           |             -             | 
 
@@ -110,7 +110,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |     passenger_name     |    varchar     |               -               |      Name on the ticket      |           -           |             -              | 
 | passenger_passport_num |    varchar     |               -               |    Passenger ID document     |           -           |             -              | 
 |      seat_number       |    varchar     |               -               |   Assigned seat (Ex: 12A)    |           -           |             -              | 
-|        class_id        |      enum      |'ECONOMY', 'BUSINESS', 'FIRST' |   Class tier for a ticket    |           -           |             -          | 
+|        ticket_class    |      enum      |'ECONOMY', 'BUSINESS', 'FIRST' |   Class tier for a ticket    |           -           |             -          	  | 
 |         price          |    decimal     |               -               |     Price of the ticket      |           -           |             -              | 
 |       created_at       |   timestamp    |               -               |     Ticket creation date     |           -           |             -              | 
 |       updated_at       |   timestamp    |               -               |     Ticket updated date      |           -           |             -              | 
@@ -121,10 +121,10 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | Name of the attribute  | Attribute type |    Values that the type can take    | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
 |           id           |      UUID      |                  -                  |   Unique flight identifier   |      Primary key      |             -              | 
 |      flight_code       |    varchar     |                  -                  |       Code (Ex: AY123)       |           -           |             -              | 
-|   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   | 
-| destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     | 
+|   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   			| 
+| destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     			| 
 |       base_price       |    decimal     |                  -                  |  Starting price for ticket   |           -           |             -              | 
-|         status         |    enum     | 'scheduled', 'delayed', 'cancelled' |    Current flight status     |           -           |             -              | 
+|       flight_status    |    enum        | 'active','inactive','started','en_route','landed', 'cancelled','delayed' |    Current flight status     |           -           |    -              | 
 |       created_at       |   timestamp    |                  -                  |  Flight data creation date   |           -           |             -              | 
 |       updated_at       |   timestamp    |                  -                  |   Flight data updated date   |           -           |             -              | 
 
