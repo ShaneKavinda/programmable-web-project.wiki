@@ -79,7 +79,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ### Users Table
 
-Users table includes the necessary data for storing the users information. First and last name, email and password are required from the user. User will also be assigned a role (user/admin) that affects given users permissions. Id, created at and updated at are system generated fields.
+Users table includes the necessary data for storing the users information. First and last name, email and password are required from the user. A unique Id will be assigned to the user. User will also be assigned a role (user/admin) that affects given users permissions on the system. Created_at and updated_at are system generated timestamps of given events.
 
 |       **Name**        |    **Type**    |       **Restrictions**        |        **Description**        |  **Characteristics**  |       **Links**       |
 |:---------------------:|:--------------:|:-----------------------------:|:-----------------------------:|:---------------------:|:---------------------:|
@@ -94,6 +94,9 @@ Users table includes the necessary data for storing the users information. First
 |      updated_at       |   timestamp    |               -               |     Account updated date      |           -           |           -           | 
 
 ### Bookings Table
+
+Bookings table includes the data that is linked to a specific flight booking that the user has made. A unique id is generated for each booking. Created_at and updated_at are system generated timestamps. User_id is linked to a single user defined in the Users table. Flight_id similarly linked to a certain flight assigned to a booking. Total_price and booking_status are informative fields displayed to the user. Note that a single booking that include multiple tickets.
+
 |       **Name**        |    **Type**    |           **Restrictions**           |       **Description**        |  **Characteristics**  |         **Links**         |
 |:---------------------:|:--------------:|:------------------------------------:|:----------------------------:|:---------------------:|:-------------------------:|
 | Name of the attribute | Attribute type |    Values that the type can take     | Description of the attribute | Uniquenes, default... |   keys and foreign keys   |
@@ -105,6 +108,9 @@ Users table includes the necessary data for storing the users information. First
 |      updated_at       |   timestamp    |                  -                   |     Booking updated date     |           -           |             -             | 
 
 ### Tickets Table
+
+Tickets table includes data of specific ticket. Each ticket is assigned a unique ID and tickets are connected to bookings table via booking_id field. Note that multiple tickets can connect to the same booking id. Passenger_name and passenger_passport_num are required fields from the user when making a new booking. Seat_number and price will be system generated based on the seat_class fields option. Created_at and updated_at include timestamps of given events.
+
 |        **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |         **Links**          |
 |:----------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:--------------------------:|
 | Name of the attribute  | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
@@ -119,6 +125,9 @@ Users table includes the necessary data for storing the users information. First
 |       updated_at       |   timestamp    |               -               |     Ticket updated date      |           -           |             -              | 
 
 ### Flights Table
+
+Fligts table includes a unique ID assigned to the given flight. The flight code is system generated identifier for the flight. Origin and destination airport as well as departure and arrival time store important flight route data and also affects what kind of flights are available for booking to the user. Base_price showcases the starting price for the ticket and flight_status displays live status data from the given flight. Created_at and updated_at are system generated timestamps.
+
 |        **Name**        |    **Type**    |          **Restrictions**           |       **Description**        |  **Characteristics**  |         **Links**          |
 |:----------------------:|:--------------:|:-----------------------------------:|:----------------------------:|:---------------------:|:--------------------------:|
 | Name of the attribute  | Attribute type |    Values that the type can take    | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
