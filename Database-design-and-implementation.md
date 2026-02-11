@@ -78,6 +78,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 ### Users Table
+
+Users table includes the necessary data for storing the users information. First and last name, email and password are required from the user. User will also be assigned a role (user/admin) that affects given users permissions. Id, created at and updated at are system generated fields.
+
 |       **Name**        |    **Type**    |       **Restrictions**        |        **Description**        |  **Characteristics**  |       **Links**       |
 |:---------------------:|:--------------:|:-----------------------------:|:-----------------------------:|:---------------------:|:---------------------:|
 | Name of the attribute | Attribute type | Values that the type can take | Description of the attribute  | Uniquenes, default... | keys and foreign keys |
