@@ -236,6 +236,8 @@ Explain your authentication scheme here. Describe the authentication requirement
 </bloquote>
 </details>
 
+System allows users to register and afterwards login to their account. Upon creation, users are also assigned a role that is either a user or a admin. To be continued...
+
 ---
 
 :pencil2: *Write your text here*
