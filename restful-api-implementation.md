@@ -55,9 +55,9 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 | Create/list bookings | /api/bookings | Resource handles creating new bookings as well as viewing a list of users own bookings | POST, GET | Blueprint: bookings (booking_bp) |
-| Get booking | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET | Blueprint: bookings (booking_bp) |
 | Update booking | /api/bookings/<uuid:booking_id> | Updates a previously made booking | PUT | Blueprint: bookings (booking_bp) |
 | Cancel booking | /api/bookings/<uuid:booking_id> | Cancels a previously made booking | DELETE | Blueprint: bookings (booking_bp) |
+| Get booking | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET | Blueprint: bookings (booking_bp) |
 | Get seat availability | /api/bookings/availability | Gets information of seat availability in a particular flight | GET | Blueprint: bookings (booking_bp) |
 | Get airports | /api/flights/airports | Gets information of available airports | GET | Blueprint: flights (flight_bp) |
 | Search flights | /api/flights/search | Searches for available flights | GET | Blueprint: flights (flight_bp) |
