@@ -56,9 +56,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|bookings       | /api/bookings    | Resource handles creating new bookings as well as viewing a list of users own bookings |  POST, GET              |             |
-|booking       | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET |             |
-|seat availability| /api/bookings/availability | Gets information of seat availability in a particular flight | GET |             |
+| Create/list bookings | /api/bookings | Resource handles creating new bookings as well as viewing a list of users own bookings | POST, GET |           |
+| Get booking | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET |             |
+| Get seat availability | /api/bookings/availability | Gets information of seat availability in a particular flight | GET |             |
+| Get airports | /api/flights/airports | Gets information of available airports | GET |             |
+| Search flights | /api/flights/search | Searches for available flights | GET |             |
+| Add flight | /api/flights/ | Adds a new flight to the system | POST |             |
 
 ---
 
