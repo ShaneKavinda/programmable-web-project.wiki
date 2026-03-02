@@ -187,3 +187,6 @@ Fligts table includes a unique ID assigned to the given flight. The flight code 
 |  Database implementation  | Shane Dalumura, Tuukka Palovaara |    4 hours     | 
 |                           |                |                    | 
 |                           |                |                    | 
+
+## Use of AI
+No AI was used at this section of the project
