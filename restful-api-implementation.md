@@ -67,6 +67,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Register | /api/users/register | Registers a new user to the system | POST | Blueprint: users (user_bp) |
 | Login | /api/users/login | Allows pre-registered users to login to the system | POST | Blueprint: users (user_bp) |
 | Get current user | /api/users/me | Gets user information of the currently logged in user | GET | Blueprint: users (user_bp) |
+| Update current user | /api/users/me | Updates user information of currently logged in user | PATCH | Blueprint: users (user_bp) |
 | Get all users | /api/users/ | Gets information of all users who have registered in to the system. Adminstrative privileges are needed for this function | GET | Blueprint: users (user_bp) |
 
 ---
