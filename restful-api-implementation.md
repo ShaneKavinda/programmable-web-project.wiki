@@ -146,6 +146,13 @@ In this section it is your responsibility that your API handles requests correct
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
 ---
+The test cases written helped to narrow down possible causes for bugs during debugging. 
+When new functionality was added, the tests were run as a quick first-measure to catch any potential breaking stages early on.
+Even after deployment, some bugs were caught during the testing phase as new test cases were added.
+
+For example:
+- When the request was given "None" as a parameter, the service was crashing with a code 500. This bug was caught when running the pytests
+
 
 ## REST conformance
 
@@ -201,6 +208,17 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: *Write your text here*
 
+URL converters were only used for IDs in the URL path.
+
+- `/api/flights/<uuid:flight_id>`
+- `/api/bookings/<uuid:booking_id>` (GET, PUT, DELETE)
+
+Here `uuid` converter means Flask checks and converts the ID to UUID type before the function runs.
+
+Other parameters (like `page`, `per_page`, `origin_airport`, `departure_date`, `all`, etc.) are query params, so they are handled by `request.args` / Marshmallow validation, not Flask URL converters.
+
+Trade-off: converters make path IDs cleaner and safer, but query filters still require additional validation logic.
+
 ---
 
 ### Schema Validation
@@ -219,6 +237,17 @@ Write a short description of your JSON schemas, including key decision making fo
 :pencil2: *Write your text here*
 
 ---
+For Tickets model, JSON schema was defined for validation in models.py file.
+
+| **Field** | **type** | **Rationale behind choosing that format** |
+|:---------:|:--------:|:-----------------------------------------:|
+|booking_id|string| a booking ID could be an alpha-numeric string e.g. GZ8873B|
+|passenger_name| string | A name of a passenger can be represented as a string e.g. J.Doe or John Doe |
+|passenger_passport_num| string | A passport number can be an alpha-numeric string e.g. N77366218 |
+|seat_num | string | A seat number can be an alphanumeric string e.g. 37F |
+|seat_class | string | The passenger could belong to "business", "first class" or "economy". These values are represented as strings |
+|flight_id| string | The flight identification number can be an alphanumeric string e.g. AY1254 |
+|price | number | The price of the ticket is represented as a number. For this project it is assumed that all prices are in Euros |
 
 ### Caching
 
@@ -236,6 +265,11 @@ Explain your caching decisions here. Include an explanation for every GET method
 :pencil2: *Write your text here*
 
 ---
+For caching, flask_caching library was used. To demonstrate caching, GET /api/flights/airports route was chosen. The cache expiration time was chosen as 50 seconds for demonstration purposes. In a real world scenario, the cache expiration could be set to a much higher value since such information do not change that often. 
+
+performance comparison (response times are compared for the route /api/flights/airports):
+- without caching : 15-20ms
+- with caching: 7-8ms
 
 ### Authentication
 
@@ -271,11 +305,14 @@ Create booking, list bookings, update booking, cancel booking, get booking, get 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 | Payment endpoint and WIKI writing | Tuukka Palovaara | 5h | 
-|||| 
-|||| 
-|||| 
+| Booking resource | Shane Dalumura Hettige| 8h | 
+| Flight resource| Can Baturlar| 6h | 
+| User resource and authentication| Can Baturlar | 5h | 
+| Refactoring dockerfiles | Shane Dalumura Hettige | 2h |
+| Pylint fixes to the codebase | Can Baturlar | 3h |
 
 ## Use of AI
-ChatGPT was used to generate a structure for the payments resource. The code was then built around that structure to match other resources.
+- GPT-5 was used to write the dockerfile and the docker-compose.yml file.
+- ChatGPT was used to generate a structure for the payments resource. The code was then built around that structure to match other resources.
 
 
