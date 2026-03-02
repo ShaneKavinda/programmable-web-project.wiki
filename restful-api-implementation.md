@@ -270,7 +270,7 @@ Create booking, list bookings, update booking, cancel booking, get booking, get 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
+| Payment endpoint and WIKI writing | Tuukka Palovaara | 5h | 
 |||| 
 |||| 
 |||| 
