@@ -162,7 +162,15 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+The API app includes several resources that are exposed to the user by URIs. Such URIs exist for example for users, flights, bookings, tickets and payments. These URIs are unique for each resource.
+
+The endpoints use GET, POST, PUT and DELETE methods. GET method is used for example for fetching flight or user information. POST is used in the app for creating resources such as users or flights. For updating for example user or booking info, PUT and PATCH methods are used. DELETE method is also used to delete bookings and flights from the system.
+
+The system aims for statelessness by having each request contain all necessary information. Authentication is also included in each request in the authorization header.
+
+System is also designed to follow typical HTTP status codes. Use of codes such as 200 for OK, 201 for created, 400 for bad request and 401 for unauthorized have been added.
+
+The API interface is designed to be uniformal. This is achieved by utilizing predictable URLs for the resources, using standard HTTP semantics and JSON format.
 
 ---
 
