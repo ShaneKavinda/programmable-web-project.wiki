@@ -61,7 +61,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 | Get seat availability | /api/bookings/availability | Gets information of seat availability in a particular flight | GET |             |
 | Get airports | /api/flights/airports | Gets information of available airports | GET |             |
 | Search flights | /api/flights/search | Searches for available flights | GET |             |
-| Add flight | /api/flights/ | Adds a new flight to the system | POST |             |
+| Add flight | /api/flights | Adds a new flight to the system. Adminstrative privileges are needed for this function | POST |             |
+| Process payment | /api/payments | Handles a mockup payment transaction | POST |             |
+| Register | /api/users/register | Registers a new user to the system | POST |             |
+| Login | /api/users/login | Allows pre-registered users to login to the system | POST |             |
+| Get current user | /api/users/me | Gets user information of the currently logged in user | GET |             |
+| Get all users | /api/users/ | Gets information of all users who have registered in to the system. Adminstrative privileges are needed for this function | GET |             |
 
 ---
 
