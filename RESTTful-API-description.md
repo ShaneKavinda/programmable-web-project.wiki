@@ -213,4 +213,6 @@ Travograms use of Amadeus APIs has been documented in a case study made by Amade
 | Meeting 1 - About discussing project ideas| Can Baturlar, Shane Dalumura, Tuukka Palovaara | 2 hours |
 | System Relational Diagram | Can Baturlar, Shane Dalumura, Tuukka Palovaara | 10 hours |
 | Related Work document part| Tuukka Palovaara | 5 hours |
-| API Uses document part| Shane Dalumura | 3 hours | 
+| API Uses document part| Shane Dalumura | 3 hours |
+
+## Use of AI
