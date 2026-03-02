@@ -248,6 +248,12 @@ Roles dictate which functions users can invoke via API endpoints. These role ver
 
 A separate function called admin_required also exists. This function is used to check that a user trying to access admin functionality is assigned admin role.
 
+Functions requiring adminstrative role are the following:
+Add flight, delete flight, get all users
+Functions requiring being logged in are the following:
+Create booking, list bookings, update booking, cancel booking, get booking, get seat availability, get airports, search flights, add flight (logged in as admin), delete flight (logged in as admin), process payment, get current user, update current user, get all users (logged in as admin)
+
+
 ---
 
 ## Resources allocation
