@@ -246,12 +246,6 @@ Roles dictate which functions users can invoke via API endpoints. These role ver
 
 A separate function called admin_required also exists. This function is used to check that a user trying to access admin functionality is assigned admin role.
 
----
-
-:pencil2: *Write your text here*
-
----
-
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
