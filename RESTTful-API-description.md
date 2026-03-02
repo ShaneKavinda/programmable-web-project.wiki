@@ -216,3 +216,4 @@ Travograms use of Amadeus APIs has been documented in a case study made by Amade
 | API Uses document part| Shane Dalumura | 3 hours |
 
 ## Use of AI
+No AI was used at this section of the project
