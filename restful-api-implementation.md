@@ -250,4 +250,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 |||| 
 |||| 
 
+## Use of AI
+ChatGPT was used to generate a structure for the payments resource. The code was then built around that structure to match other resources.
+
 
