@@ -240,11 +240,15 @@ Explain your authentication scheme here. Describe the authentication requirement
 </bloquote>
 </details>
 
+---
+
 System allows users to register and afterwards login to their account. Upon creation, users are also assigned a role. Users can either be regular users or admin users.
 
 Roles dictate which functions users can invoke via API endpoints. These role verifications are done via a token_required function. JWT authorization tokens are used to enforce the role requirements. These tokens are created and passed as authorization headers. Tokens are verified to ensure user is trying to access the function with a proper role assigned.
 
 A separate function called admin_required also exists. This function is used to check that a user trying to access admin functionality is assigned admin role.
+
+---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
