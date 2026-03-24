@@ -54,21 +54,21 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-| Create/list bookings | /api/bookings | Resource handles creating new bookings as well as viewing a list of users own bookings | POST, GET | Blueprint: bookings (booking_bp) |
-| Update booking | /api/bookings/<uuid:booking_id> | Updates a previously made booking | PUT | Blueprint: bookings (booking_bp) |
-| Cancel booking | /api/bookings/<uuid:booking_id> | Cancels a previously made booking | DELETE | Blueprint: bookings (booking_bp) |
-| Get booking | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET | Blueprint: bookings (booking_bp) |
-| Get seat availability | /api/bookings/availability | Gets information of seat availability in a particular flight | GET | Blueprint: bookings (booking_bp) |
-| Get airports | /api/flights/airports | Gets information of available airports | GET | Blueprint: flights (flight_bp) |
-| Search flights | /api/flights/search | Searches for available flights | GET | Blueprint: flights (flight_bp) |
-| Add flight | /api/flights | Adds a new flight to the system. Adminstrative privileges are needed for this function | POST | Blueprint: flights (flight_bp) |
-| Delete flight | /api/flights/<uuid:flight_id> | Deletes a flight previously added to the system. Adminstrative privileges are needed for this function | DELETE | Blueprint: flights (flight_bp) |
-| Process payment | /api/payments | Handles a mockup payment transaction | POST | Blueprint: payments (payment_bp) |
-| Register | /api/users/register | Registers a new user to the system | POST | Blueprint: users (user_bp) |
-| Login | /api/users/login | Allows pre-registered users to login to the system | POST | Blueprint: users (user_bp) |
-| Get current user | /api/users/me | Gets user information of the currently logged in user | GET | Blueprint: users (user_bp) |
-| Update current user | /api/users/me | Updates user information of currently logged in user | PATCH | Blueprint: users (user_bp) |
-| Get all users | /api/users/ | Gets information of all users who have registered in to the system. Adminstrative privileges are needed for this function | GET | Blueprint: users (user_bp) |
+| bookings | /api/bookings | Resource handles creating new bookings as well as viewing a list of users own bookings | POST, GET | Blueprint: bookings (booking_bp) |
+| bookings | /api/bookings/<uuid:booking_id> | Updates a previously made booking | PUT | Blueprint: bookings (booking_bp) |
+| bookings | /api/bookings/<uuid:booking_id> | Cancels a previously made booking | DELETE | Blueprint: bookings (booking_bp) |
+| bookings | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET | Blueprint: bookings (booking_bp) |
+| bookings | /api/bookings/availability | Gets information of seat availability in a particular flight | GET | Blueprint: bookings (booking_bp) |
+| flights | /api/flights/airports | Gets information of available airports | GET | Blueprint: flights (flight_bp) |
+| flights | /api/flights/search | Searches for available flights | GET | Blueprint: flights (flight_bp) |
+| flights | /api/flights | Adds a new flight to the system. Adminstrative privileges are needed for this function | POST | Blueprint: flights (flight_bp) |
+| flights | /api/flights/<uuid:flight_id> | Deletes a flight previously added to the system. Adminstrative privileges are needed for this function | DELETE | Blueprint: flights (flight_bp) |
+| payments | /api/payments | Handles a mockup payment transaction | POST | Blueprint: payments (payment_bp) |
+| users | /api/users/register | Registers a new user to the system | POST | Blueprint: users (user_bp) |
+| users | /api/users/login | Allows pre-registered users to login to the system | POST | Blueprint: users (user_bp) |
+| users | /api/users/me | Gets user information of the currently logged in user | GET | Blueprint: users (user_bp) |
+| users | /api/users/me | Updates user information of currently logged in user | PATCH | Blueprint: users (user_bp) |
+| users | /api/users/ | Gets information of all users who have registered in to the system. Adminstrative privileges are needed for this function | GET | Blueprint: users (user_bp) |
 
 ---
 
