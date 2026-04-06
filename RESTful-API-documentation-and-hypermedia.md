@@ -183,7 +183,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_management_system/swagger_specs/swagger.yml
 
 
 ---
