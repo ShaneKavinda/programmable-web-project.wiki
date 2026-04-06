@@ -194,10 +194,10 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 |**Task** | **Student**|**Estimated time**|
 |:-------------------------:|:--------------:|:------------------:|
 |Updating the wiki and the state diagram | Tuukka Palovaara | 5h |
-|||| 
+|Adding functional Tests|Shane Dalumura Hettige|2h| 
 |||| 
 |||| 
 |||| 
 
 ## Use of AI
-No AI was used at this section of the project
+Gen AI was used to help write the functional test cases and for debugging purposes (as a tool to find and quickly go through documentation)
