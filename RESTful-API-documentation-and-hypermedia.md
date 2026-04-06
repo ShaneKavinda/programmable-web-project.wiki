@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-![Flight System Database Diagram](uploads/flight_system_db_final.png)
+![API State diagram](uploads/API_state_diagram.png)
 
 ---
 ## Hypermedia implementation 
