@@ -194,7 +194,10 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 |**Task** | **Student**|**Estimated time**|
 |:-------------------------:|:--------------:|:------------------:|
 |Updating the wiki and the state diagram | Tuukka Palovaara | 5h |
-|Adding functional Tests|Shane Dalumura Hettige|2h| 
+|Adding functional Tests|Shane Dalumura Hettige|2h|
+| AWS Cloud Deployment | Can Baturlar | 8h | 
+| SwaggerUI Modification | Can Baturlar | 8h | 
+| Unit test coverage improvement | Can Baturlar | 8h | 
 |||| 
 |||| 
 |||| 
