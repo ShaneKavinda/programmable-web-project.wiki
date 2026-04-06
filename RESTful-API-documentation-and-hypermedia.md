@@ -195,3 +195,6 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 |||| 
 |||| 
 |||| 
+
+## Use of AI
+No AI was used at this section of the project
