@@ -130,8 +130,8 @@ In this section it is your responsibility that your API handles requests correct
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
 Functional testing was done manually at initial stages. This worked as a sanity check to ensure all required containers for the API are running correctly. 
+Later on, functional tests were written using the PyTest library, and this resulted in the testing workflow being more efficient in terms of time taken to identify a potential issue. 
 
-Later on functional tests were written using the PyTest library, and this resulted in the testing workflow being more efficient in terms of time taken to identify a potential issue. 
 ---
 ## Justification on Hypermedia Implementation
 
