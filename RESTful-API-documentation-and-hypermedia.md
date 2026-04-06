@@ -192,7 +192,7 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
+|Updating the wiki and the state diagram | Tuukka Palovaara | 5h |
 |||| 
 |||| 
 |||| 
