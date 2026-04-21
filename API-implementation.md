@@ -218,15 +218,13 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-The API app includes several resources that are exposed to the user by URIs. Such URIs exist for example for users, flights, bookings, tickets and payments. These URIs are unique for each resource.
+The API app includes several resources that are exposed to the user by URIs. These URIs are unique for each resource and they aim to provide consumers a consistent way to access manipulate the resources. This aims to provice addressability and a uniform interface for the API clients. Such URIs handle resource manipulations for example for users, flights, bookings and payments in the system.
 
-The endpoints use GET, POST, PUT and DELETE methods. GET method is used for example for fetching flight or user information. POST is used in the app for creating resources such as users or flights. For updating for example user or booking info, PUT and PATCH methods are used. DELETE method is also used to delete bookings and flights from the system.
+The endpoints use standard GET, POST, PUT and DELETE methods. GET method is used for example for fetching flight or user information. POST is used in the app for creating resources such as users or flights. For updating for example user or booking info, PUT and PATCH methods are used. DELETE method is also used to delete bookings and flights from the system.
 
-The system aims for statelessness by having each request contain all necessary information. Authentication is also included in each request in the authorization header.
+The system aims for statelessness by having each request contain all necessary information. Authentication is also included in each request in the authorization header. The design also follows typical HTTP status code specifications. Use of codes such as 200 for OK, 201 for created, 400 for bad request and 401 for unauthorized have been added.
 
-System is also designed to follow typical HTTP status codes. Use of codes such as 200 for OK, 201 for created, 400 for bad request and 401 for unauthorized have been added.
-
-The API interface is designed to be uniformal. This is achieved by utilizing predictable URLs for the resources, using standard HTTP semantics and JSON format.
+Using predictable URLs for the resources, standard HTTP semantics and JSON format also aim to provide an intuitive systems that is connective.
 
 ---
 
