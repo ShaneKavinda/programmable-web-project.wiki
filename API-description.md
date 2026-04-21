@@ -146,7 +146,7 @@ The following diagram illustrates the relationships between these entities.
 
 ---
 
-## API uses
+## API consumers
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
