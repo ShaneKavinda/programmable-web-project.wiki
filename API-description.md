@@ -204,6 +204,9 @@ Travograms use of Amadeus APIs has been documented in a case study made by Amade
 
 ---
 
+## Use of AI
+No AI was used at this section of the project
+
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
@@ -214,6 +217,3 @@ Travograms use of Amadeus APIs has been documented in a case study made by Amade
 | System Relational Diagram | Can Baturlar, Shane Dalumura, Tuukka Palovaara | 10 hours |
 | Related Work document part| Tuukka Palovaara | 5 hours |
 | API Uses document part| Shane Dalumura | 3 hours |
-
-## Use of AI
-No AI was used at this section of the project
