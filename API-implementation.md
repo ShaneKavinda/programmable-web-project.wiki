@@ -10,7 +10,7 @@
 </summary>
 
 <bloquote>
-In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. </strong>
+In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. Please, remember that the API should be use a Resource Oriented Architecture</strong>
 <h3>CHAPTER GOALS</h3>
 <ul>
 <li>Implement a RESTful API</li>
@@ -23,11 +23,11 @@ In this section you must implement a RESTful API. <strong>The minimum requiremen
 ---
 <details>
 <summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 20 points)</strong>
+:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 21 points)</strong>
 </summary>
 
 <bloquote>
-You can get a maximum of 20 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
+You can get a maximum of 21 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
 </bloquote>
 
 </details>
@@ -91,14 +91,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 			<li>How to setup the framework.</li>
 			<li>How to populate and setup the database.</li>
 			<li>How to setup (e.g. modifying any configuration files) and run your RESTful API.</li>
-			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application.</li>
+			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application. We mean the entry point, the main endpoint of your API.</li>
 		</ul>
 	</li>
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
 
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
-&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
+&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
 </details>
@@ -214,7 +214,7 @@ The comprehensive testing approach ensured robust error handling, proper validat
 </summary>
 
 <bloquote>
-Explain briefly how your API meets REST principles. Focus specially in these three principles: <strong>Addressability, Uniform interface, Statelessness</strong>. Provide examples (e.g. how does each HTTP method work in your API). Note that Connectedness will be addressed in more depth in Deadline 4.
+Explain briefly how your API meets REST principles. Focus specially in presenting the 4 principles: <strong>Addressability, Uniform interface, Statelessness and Connectedness</strong>. Provide examples (e.g. how does each HTTP method work in your API). 
 </bloquote>
 
 </details>
@@ -240,7 +240,7 @@ The API interface is designed to be uniformal. This is achieved by utilizing pre
 :bookmark_tabs:&nbsp;&nbsp;<strong>Details on extra features</strong>
 </summary>
 <bloquote>
-This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each.
+This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
 </bloquote>
 
 </details>
@@ -257,8 +257,6 @@ Write a short rationale of how URL converters are used, including your thoughts 
 </details>
 
 ---
-
-:pencil2: *Write your text here*
 
 URL converters were only used for IDs in the URL path.
 
@@ -286,9 +284,6 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
-
----
 For Tickets model, JSON schema was defined for validation in models.py file.
 
 | **Field** | **type** | **Rationale behind choosing that format** |
@@ -300,6 +295,8 @@ For Tickets model, JSON schema was defined for validation in models.py file.
 |seat_class | string | The passenger could belong to "business", "first class" or "economy". These values are represented as strings |
 |flight_id| string | The flight identification number can be an alphanumeric string e.g. AY1254 |
 |price | number | The price of the ticket is represented as a number. For this project it is assumed that all prices are in Euros |
+
+---
 
 ### Caching
 
@@ -314,9 +311,6 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
-
----
 For caching, flask_caching library was used. To demonstrate caching, GET /api/flights/airports route was chosen. The cache expiration time was chosen as 50 seconds for demonstration purposes. In a real world scenario, the cache expiration could be set to a much higher value since such information do not change that often. 
 
 performance comparison (response times are compared for the route /api/flights/airports):
@@ -350,6 +344,11 @@ Functions requiring being logged in are the following:
 
 Create booking, list bookings, update booking, cancel booking, get booking, get seat availability, get airports, search flights, add flight (logged in as admin), delete flight (logged in as admin), process payment, get current user, update current user, get all users (logged in as admin)
 
+---
+
+## Use of AI
+- GPT-5 was used to write the dockerfile and the docker-compose.yml file.
+- ChatGPT was used to generate a structure for the payments resource. The code was then built around that structure to match other resources.
 
 ---
 
@@ -362,9 +361,5 @@ Create booking, list bookings, update booking, cancel booking, get booking, get 
 | User resource and authentication| Can Baturlar | 5h | 
 | Refactoring dockerfiles | Shane Dalumura Hettige | 2h |
 | Pylint fixes to the codebase | Can Baturlar | 3h |
-
-## Use of AI
-- GPT-5 was used to write the dockerfile and the docker-compose.yml file.
-- ChatGPT was used to generate a structure for the payments resource. The code was then built around that structure to match other resources.
 
 
