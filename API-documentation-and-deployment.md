@@ -73,7 +73,7 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 
 ---
 
-# Hypermedia
+# Hypermedia (old wiki)
 ## Resource relations
 <details>
 <summary>
@@ -100,7 +100,7 @@ When new booking is created, it's first classified as pending (status: booked). 
 ![API State diagram](uploads/API_state_diagram.png)
 
 ---
-## Hypermedia implementation 
+## Hypermedia implementation
 
 <details>
 <summary>
