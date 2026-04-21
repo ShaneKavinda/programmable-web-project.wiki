@@ -143,9 +143,6 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
-
----
 ### Main Errors Detected and Solved Through Functional Testing
 
 The functional testing suite (pytest-based unit tests and manual API testing) revealed several critical issues that were subsequently resolved:
