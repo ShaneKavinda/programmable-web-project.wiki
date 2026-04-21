@@ -6,5 +6,5 @@
 | Author 3 name | Can Baturlar |
 | Evaluation mode ||
 | API repo ||
-| Client Repo ||
+| Client Repo |  |
 | Auxiliary service repo ||
