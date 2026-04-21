@@ -179,14 +179,14 @@ Fligts table includes a unique ID assigned to the given flight. The flight code 
 
 ---
 
+## Use of AI
+No AI was used at this section of the project
+
+---
+
 ## Resources allocation 
 |         **Task**          |  **Student**   | **Estimated time** |
 |:-------------------------:|:--------------:|:------------------:|
 | Database Design Wiki Page |  Can Baturlar  |      4 hours       | 
 |  Database Design Diagram  | Can Baturlar, Shane Dalumura, Tuukka Palovaara  |      3 hours       | 
 |  Database implementation  | Shane Dalumura, Tuukka Palovaara |    4 hours     | 
-|                           |                |                    | 
-|                           |                |                    | 
-
-## Use of AI
-No AI was used at this section of the project
