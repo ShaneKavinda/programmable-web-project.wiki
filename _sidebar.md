@@ -1,6 +1,6 @@
 # Report index
 * [Group information](home)
-* [DL1. RESTful API description](RESTTful-API-description)
+* [DL1. API description](API description)
 * [DL2. Database design and implementation](Database-design-and-implementation)
 * [DL3. RESTful API implementation](restful-api-implementation)
 * [DL4. RESTful API documentation and hypermedia](RESTful-API-documentation-and-hypermedia)
