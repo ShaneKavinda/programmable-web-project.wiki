@@ -5,6 +5,6 @@
 | Author 2 name | Tuukka Palovaara |
 | Author 3 name | Can Baturlar |
 | Evaluation mode ||
-| API repo ||
-| Client Repo |  |
+| API repo | https://github.com/ShaneKavinda/programmable-web-project/tree/main/ticket_management_system |
+| Client Repo | https://github.com/ShaneKavinda/programmable-web-project/tree/main/flight-client-app |
 | Auxiliary service repo ||
