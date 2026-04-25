@@ -59,7 +59,7 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: The client application is a React + TypeScript web frontend for the Flight Management System API.  
+The client application is a React + TypeScript web frontend for the Flight Management System API.  
 Its main goal is to provide a usable interface for end users to complete the full booking lifecycle without interacting with raw API requests.  
 
 The client is designed for two user groups:
@@ -98,7 +98,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: **Use case discussion (mapped to API resources)**
+**Use case discussion (mapped to API resources)**
 
 1. **Search available flights**
    - Actor: Passenger
@@ -161,7 +161,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: **GUI layout description (diagram placeholder + implementation mapping)**
+**GUI layout description (diagram placeholder + implementation mapping)**
 
 Recommended diagram blocks:
 - **Top navigation / app shell**: route links, auth state, logout.
@@ -198,7 +198,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: **Screen workflow description (hierarchy and transitions)**
+**Screen workflow description (hierarchy and transitions)**
 
 - **Start -> Flights page**
   - Search flights and select a result -> **Booking Wizard**
@@ -252,7 +252,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: Client implementation has been completed in the repository folder `flight-client-app` using React, Vite, TypeScript, Material UI, React Query, React Hook Form, Zod, and Axios.
+Client implementation has been completed in the repository folder `flight-client-app` using React, Vite, TypeScript, Material UI, React Query, React Hook Form, Zod, and Axios.
 
 Implemented features demonstrated by the running client:
 - User account access through token issuance endpoint.
@@ -294,7 +294,7 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: The auxiliary service is a separate Flask-based microservice that supports the main API by handling booking-related notification events and periodic operational cleanup tasks.
+The auxiliary service is a separate Flask-based microservice that supports the main API by handling booking-related notification events and periodic operational cleanup tasks.
 
 Main goals of the service:
 - Receive booking lifecycle events from the main API (booking created, paid, cancelled).
@@ -327,7 +327,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: **Service communication diagram description (to draw)**
+**Service communication diagram description (to draw)**
 
 Use the following communication flow in the diagram:
 
