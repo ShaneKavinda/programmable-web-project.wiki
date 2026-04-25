@@ -122,7 +122,12 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+|**Component** | **Description**|
+|:-------------------------:|:--------------:|
+| | |
+| | |
+| | |
+
 
 ---
 
