@@ -96,13 +96,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-The state tree begins with a user resource. Once registered into the system, the user becomes part of a collection called Users. After registering, the user can also log in to the system which allows users to create bookings.
-
-To begin booking a flight, the user will first search for a flight. Flights can be searched for example by defining the origin or destination airport, departude date or the arrival date. Once the desired flight has been found, the user can then create a booking.
-
-When new booking is created, it's first classified as pending (status: booked). The user is then redirected to the payment endpoint. After payment, the bookings status is changed to paid and the booking is confirmed. User can still edit and cancel their own bookings. Creation of booking also creates tickets for each of the passengers related to the booking.
-
-![API State diagram](uploads/API_state_diagram.png)
+add
 
 ---
 
