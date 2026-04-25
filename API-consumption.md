@@ -396,4 +396,6 @@ All generated suggestions were manually reviewed, adapted, and validated against
 | Flight search and booking wizard implementation |                      Can Baturlar                      |         4h         | 
 | Payment flow, bookings page improvements and API integration fixes |                            Can Baturlar                            |         3h         | 
 | Auxiliary service event logging and SQLite persistence |                      Can Baturlar                      |         5h         | 
+| Refactoring API booking resource    | Shane Dalumura Hettige   | 2h  |
+| Refactoring API User resource (deprecate login based authentication)  | Shane Dalumura Hettige | 5h|
 | Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara |         6h         | 
