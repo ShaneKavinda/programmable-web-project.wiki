@@ -116,10 +116,10 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-|**Component** | **Description**|
-|:-------------------------:|:--------------:|
-| | |
-| | |
+|**Component** | **Description** | **Purpose** |
+|:-------------------------:|:--------------:|:--------------:|
+| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | This component provides user with intuitive UI and allows for easy testing of the system |
+|  | |
 | | |
 
 
