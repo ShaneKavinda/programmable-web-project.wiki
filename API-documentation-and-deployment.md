@@ -96,7 +96,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-add
+![Flight System Database Diagram](uploads/System architecture.png)
 
 ---
 
