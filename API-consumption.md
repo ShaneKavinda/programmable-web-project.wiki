@@ -390,10 +390,10 @@ All generated suggestions were manually reviewed, adapted, and validated against
 ---
 
 # Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-| Client routing, auth context and protected navigation | Can Baturlar | 6h | 
-| Flight search and booking wizard implementation | Shane Dalumura Hettige | 8h | 
-| Payment flow, bookings page improvements and API integration fixes | Tuukka Palovaara | 5h | 
-| Auxiliary service event logging and SQLite persistence | Can Baturlar | 5h | 
-| Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara | 6h | 
+|**Task** |                      **Student**                       | **Estimated time** |
+|:------: |:------------------------------------------------------:|:------------------:|
+| Client routing, auth context and protected navigation |                      Can Baturlar                      |         6h         | 
+| Flight search and booking wizard implementation |                      Can Baturlar                      |         4h         | 
+| Payment flow, bookings page improvements and API integration fixes |                            Can Baturlar                            |         3h         | 
+| Auxiliary service event logging and SQLite persistence |                      Can Baturlar                      |         5h         | 
+| Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara |         6h         | 
