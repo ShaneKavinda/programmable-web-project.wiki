@@ -59,7 +59,25 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+:pencil2: The client application is a React + TypeScript web frontend for the Flight Management System API.  
+Its main goal is to provide a usable interface for end users to complete the full booking lifecycle without interacting with raw API requests.  
+
+The client is designed for two user groups:
+- **Passengers/regular users**, who can search flights, create bookings, inspect booking details, pay reservations, and manage profile data.
+- **Administrators**, who can access operational tools (with API key) to manage flights, inspect users, and monitor auxiliary notification logs.
+
+Why users would use this client:
+- It turns low-level REST operations into guided workflows (search -> booking wizard -> payment).
+- It validates inputs before sending requests, reducing user errors.
+- It provides clear feedback for both success and failure cases.
+- It centralizes account, booking, and payment operations in one interface.
+
+RESTful API functionality consumed by the client:
+- **Users API**: issue token by user id, fetch/update own profile, list users (admin).
+- **Flights API**: list airports, search flights, fetch flight details, create/update/delete flights (admin).
+- **Bookings API**: create bookings with multiple passengers, list own bookings, view booking details, cancel bookings, check seat availability.
+- **Payments API**: submit payment for an unpaid booking.
+- **Auxiliary logs API**: fetch notification delivery logs through the main API admin endpoint.
 
 ---
 
@@ -80,7 +98,49 @@ Provide a use case diagram of your application. For each case, specify which is 
 ---
 
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+:pencil2: **Use case discussion (mapped to API resources)**
+
+1. **Search available flights**
+   - Actor: Passenger
+   - API resources: `GET /api/flights/airports`, `GET /api/flights/search`
+
+2. **Create booking for one or more passengers**
+   - Actor: Passenger
+   - API resources: `GET /api/bookings/availability`, `POST /api/bookings/`
+
+3. **View own bookings and booking details**
+   - Actor: Authenticated Passenger
+   - API resources: `GET /api/bookings/`, `GET /api/bookings/{booking_id}`
+
+4. **Pay for booking**
+   - Actor: Authenticated Passenger
+   - API resources: `POST /api/payments/`
+
+5. **Cancel booking**
+   - Actor: Authenticated Passenger or Admin
+   - API resources: `DELETE /api/bookings/{booking_id}`
+
+6. **Access and update own profile**
+   - Actor: Authenticated Passenger
+   - API resources: `GET /api/users/me`, `PATCH /api/users/me`
+
+7. **Issue user token (account access flow)**
+   - Actor: Passenger
+   - API resources: `GET /api/users/{user_id}/token`
+
+8. **Admin flight management**
+   - Actor: Admin
+   - API resources: `POST /api/flights/`, `PUT /api/flights/{flight_id}`, `DELETE /api/flights/{flight_id}`, `GET /api/flights/search`
+
+9. **Admin user overview**
+   - Actor: Admin
+   - API resources: `GET /api/users/`
+
+10. **Admin auxiliary notification monitoring**
+    - Actor: Admin
+    - API resources: `GET /api/aux/notifications`
+
+> Diagram note: A use-case diagram should include at least two actors (**Passenger**, **Admin**) and connect each use case above to its corresponding API resource operations.
 
 ---
 
@@ -101,7 +161,24 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: **GUI layout description (diagram placeholder + implementation mapping)**
+
+Recommended diagram blocks:
+- **Top navigation / app shell**: route links, auth state, logout.
+- **Main content area**:
+  - Flight Search page (filters + result cards)
+  - Booking Wizard page (stepper: flight -> passengers -> review)
+  - Bookings page (list + detail dialog + actions)
+  - Payment page (booking summary + payment form)
+  - Profile page (user information update form)
+  - Admin panel (user list, flight CRUD tools, auxiliary logs)
+
+Current implemented screen groups:
+- Public screens: `Flights`, `Book New`, `Access Account`
+- Protected user screens: `Bookings`, `Payment`, `Profile`
+- Admin operations screen: `Admin`
+
+> Add final GUI screenshot(s) and/or wireframe image below this paragraph when available.
 
 ---
 
@@ -121,7 +198,28 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: **Screen workflow description (hierarchy and transitions)**
+
+- **Start -> Flights page**
+  - Search flights and select a result -> **Booking Wizard**
+- **Booking Wizard**
+  - Step 1 Flight confirmation -> Step 2 Passenger details -> Step 3 Review -> Create booking
+  - On success -> **Bookings page**
+- **Access Account page**
+  - Issue token by user id -> authenticated session
+  - Navigate to **Bookings** / **Profile**
+- **Bookings page**
+  - Open booking details dialog
+  - `Pay` action -> **Payment page**
+  - `Cancel` action -> stays in **Bookings** with updated status
+- **Payment page**
+  - Submit payment -> return to **Bookings** with success state
+- **Profile page**
+  - Update personal data -> remain on **Profile**
+- **Admin page**
+  - Enter admin API key -> unlock users/flights/auxiliary logs tools
+
+> Add workflow diagram image below this paragraph (for example, a tree/flowchart with page transitions).
 
 ## Client implementation
 
@@ -154,7 +252,25 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+:pencil2: Client implementation has been completed in the repository folder `flight-client-app` using React, Vite, TypeScript, Material UI, React Query, React Hook Form, Zod, and Axios.
+
+Implemented features demonstrated by the running client:
+- User account access through token issuance endpoint.
+- Flight search with filters and airport list.
+- Multi-passenger booking wizard with seat availability checks.
+- Booking list and booking detail inspection.
+- Booking payment flow and booking cancellation.
+- User profile viewing and updates.
+- Admin panel with user listing, flight CRUD operations, and auxiliary notification log monitoring.
+
+Run and build scripts are provided via `npm` in the client project (`npm run dev`, `npm run build`, `npm run lint`, `npm run preview`).
+
+> Add screenshots here:
+> 1) Flight search screen  
+> 2) Booking wizard screen  
+> 3) Bookings/payment screen  
+> 4) Profile screen  
+> 5) Admin panel screen
 
 ---
 
@@ -178,7 +294,20 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: The auxiliary service is a separate Flask-based microservice that supports the main API by handling booking-related notification events and periodic operational cleanup tasks.
+
+Main goals of the service:
+- Receive booking lifecycle events from the main API (booking created, paid, cancelled).
+- Store event/notification records in a lightweight SQLite database.
+- Simulate notification delivery (mock email channel) for observability and traceability.
+- Optionally run a scheduler that checks past flights and cancels unpaid bookings via admin endpoints.
+
+How it interacts with the API/client ecosystem:
+- **Main API -> Auxiliary service**: the main API publishes booking events to the auxiliary `/api/events` endpoint.
+- **Auxiliary service -> Main API**: the optional sweep job calls main API admin endpoints to mark past flights inactive and cancel overdue unpaid bookings.
+- **Client (admin panel) -> Main API**: admin users retrieve auxiliary notification logs through `GET /api/aux/notifications` (proxied by the main API).
+
+This architecture keeps non-core tasks (notification logging and sweep automation) outside the primary request path of booking/payment endpoints, reducing coupling and keeping the main API focused on core domain logic.
 
 ---
 
@@ -198,7 +327,18 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+:pencil2: **Service communication diagram description (to draw)**
+
+Use the following communication flow in the diagram:
+
+1. **Client app** sends booking/payment actions to **Main API**.
+2. **Main API** processes domain logic and persists core data in **PostgreSQL**.
+3. After booking/payment/cancel actions, **Main API** sends event payloads to **Auxiliary Service** (`POST /api/events`).
+4. **Auxiliary Service** stores notification records in **SQLite**.
+5. **Admin client** requests auxiliary logs via **Main API** (`GET /api/aux/notifications`), which proxies data from auxiliary service.
+6. Optional scheduler in **Auxiliary Service** calls **Main API** admin endpoints for unpaid booking sweep and flight status updates.
+
+> Add final architecture image under this paragraph.
 
 ---
 ## Auxiliary service implementation
@@ -241,15 +381,19 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: AI-assisted development tools were used during this deliverable:
+- **Cursor AI assistant** was used to accelerate implementation of parts of the React client and auxiliary service scaffolding, and to speed up refactoring iterations.
+- **ChatGPT/GPT models** were used as support for debugging, API integration checks, and clarifying library usage patterns.
+
+All generated suggestions were manually reviewed, adapted, and validated against project requirements before being committed.
 
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+| Client routing, auth context and protected navigation | Can Baturlar | 6h | 
+| Flight search and booking wizard implementation | Shane Dalumura Hettige | 8h | 
+| Payment flow, bookings page improvements and API integration fixes | Tuukka Palovaara | 5h | 
+| Auxiliary service event logging and SQLite persistence | Can Baturlar | 5h | 
+| Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara | 6h | 
