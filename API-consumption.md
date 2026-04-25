@@ -97,6 +97,10 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
+![Use case diagram](uploads/Use_case_diagram.png)
+
+---
+
 
 **Use case discussion (mapped to API resources)**
 
