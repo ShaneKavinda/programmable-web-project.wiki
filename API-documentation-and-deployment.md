@@ -119,10 +119,10 @@ List all components you are using and a description of the role and functionalit
 |**Component** | **Description** | **Purpose** |
 |:-------------------------:|:--------------:|:--------------:|
 | Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | This component provides user with intuitive UI and allows for easy testing of the system |
-| Ticket management system |  |  |
-| Database | | |
-| Notification auxiliary service | | |
-| Local database | | |
+| Ticket management system | Business logic which includes handling the API communication as well as organizing the flight bookings and storing and managing the data | This component provides the main backend logic for system to function |
+| Database | Main database for storing the information about flights, bookings and tickets | This component provides the data layer for the system |
+| Notification auxiliary service | Auxiliary service for maintaining a log about the system events | This component provides a loggin function accessable with admin API key |
+| Local database | A local database for storing the logs created by auxiliary service | This component provides means to store the log data created by the notification auxiliary service |
 
 
 ---
