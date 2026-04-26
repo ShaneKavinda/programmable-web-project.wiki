@@ -221,7 +221,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 - **Admin page**
   - Enter admin API key -> unlock users/flights/auxiliary logs tools
 
-> Add workflow diagram image below this paragraph (for example, a tree/flowchart with page transitions).
+![Client layout diagram](uploads/Client_layout_diagram.png)
 
 ## Client implementation
 
