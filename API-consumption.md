@@ -377,7 +377,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 :pencil: AI-assisted development tools were used during this deliverable:
 - **Cursor AI assistant** was used to accelerate implementation of parts of the React client and auxiliary service scaffolding, and to speed up refactoring iterations.
-- **ChatGPT/GPT models** were used as support for debugging, API integration checks, and clarifying library usage patterns.
+- **ChatGPT/GPT models (GPT-5.4)** were used as support for debugging, API integration checks, and clarifying library usage patterns.
 
 All generated suggestions were manually reviewed, adapted, and validated against project requirements before being committed.
 
