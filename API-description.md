@@ -142,7 +142,7 @@ The system also uses an **Auxiliary Notification Service**. This service receive
 
 The following diagram illustrates the relationships between these entities.
 
-![Flight System Diagram](uploads/flight-system-diagram-relations.png)
+![Flight System Diagram](uploads/Conceptual_diagram.png)
 
 ---
 
