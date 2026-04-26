@@ -60,27 +60,27 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The **Flight Booking System Web API** is a RESTful interface designed to manage the core business logic of a commercial airline or travel agency. It serves as the central engine for managing flight inventories, processing reservations, and handling passenger ticketing.
+The **Flight Management System Web API** is a RESTful interface designed to manage the core business logic of a flight ticket management system. It serves as the central backend for managing users, flight search data, bookings, tickets, and payment status.
 
-The main functionality of this API is to expose endpoints that allow users to search for flights between cities or specific airports, view real-time seat availability across different travel classes (Economy, Business), and manage the lifecycle of a booking from initial reservation to final confirmation or cancellation. Additionally, the API provides administrative capabilities for managing the fleet (planes), scheduling flights, and assigning crew members.
+The main functionality of this API is to expose endpoints that allow users to register and access their account, search for available flights between airports, view seat availability, create bookings for one or more passengers, pay for reservations, cancel bookings, and update their own profile information. Additionally, the API provides administrative capabilities for managing flights, viewing registered users, and accessing auxiliary notification logs.
 
 ### The Larger Ecosystem
-This API is designed to operate as the backend component of a larger, distributed **Travel Management Architecture**. While this project focuses specifically on the **Booking and Inventory API**, in a real-world production environment, this API would interact with several other imaginary components:
+This API is designed to operate as the backend component of a larger, distributed **Travel Management Architecture**. While this project focuses specifically on the **Flight Booking and Ticket Management API**, in a real-world production environment, this API would interact with several other components:
 
-* **Client Applications:** Web Frontends (e.g., React) and Mobile Apps that would consume this API to present a user interface to customers.
-* **Payment Gateway Service:** An external system (like MobilePay or PayPal) responsible for processing credit card transactions. Our API delegates the actual payment processing and listens only for transaction success/failure callbacks.
-* **Notification Service:** A dedicated component responsible for sending booking confirmations via Email or SMS.
-* **Global Distribution System (GDS):** An external interface that allows third-party travel aggregators (like Skyscanner or Expedia) to query our flight availability.
+* **Client Applications:** Web frontends, such as the implemented React client, and possible mobile apps that consume this API to provide a user interface for passengers and administrators.
+* **Payment Service:** A payment component responsible for recording the payment status of bookings. In this project it is implemented as a mock payment endpoint rather than a real external payment gateway.
+* **Auxiliary Notification Service:** A separate service that receives booking lifecycle events, stores notification records, exposes logs for administrators, and runs a scheduled sweep every 10 minutes for operational cleanup tasks.
+* **External Travel Consumers:** Possible third-party travel applications or aggregators that could search available flights and consume booking-related data through the API.
 
 ### API Responsibilities
-Within this larger ecosystem, the Flight Booking API is solely responsible for **data consistency and domain logic**. It acts as the "Source of Truth" for:
+Within this larger ecosystem, the Flight Management API is responsible for **data consistency and domain logic**. It acts as the "Source of Truth" for:
 
-* **Inventory Management:** Ensuring that the number of tickets sold never exceeds the physical capacity of the specific plane model assigned to a flight.
-* **Booking Lifecycle:** Enforcing rules such as the "1-hour free reservation" window and the "48-hour cancellation policy" prior to departure.
-* **Resource Access:** Managing authentication and authorization, ensuring that only Administrators can modify flight schedules or assign crew, while Customers are restricted to managing their own bookings.
-* **Flight Search Engine:** Providing query capabilities that allow users to discover flights by **City** or **Airport**, filtering results by date and real-time seat availability.
+* **Flight and Seat Availability:** Providing searchable flight data and checking available seats before bookings are created.
+* **Booking Lifecycle:** Managing booking creation, passenger tickets, payment status, booking updates, and cancellation.
+* **Resource Access:** Managing authentication and authorization, ensuring that only administrators can perform administrative operations while regular users are restricted to their own profile, bookings, and payments.
+* **Operational Events and Cleanup:** Publishing booking-related events to the auxiliary service so that notification logs and operational records can be maintained outside the main API. The auxiliary service also runs a scheduled sweep every 10 minutes to handle cleanup actions such as checking overdue unpaid bookings or past flight states through admin-level API calls.
 
-By abstracting these complex business rules behind a clean RESTful interface, the API allows any authorized client application to build flight booking features without needing to understand the underlying complexities of fleet management or capacity calculations.
+By abstracting these business rules behind a clean RESTful interface, the API allows any authorized client application to build flight booking features without needing direct access to the underlying database or internal service logic.
 
 ---
 
@@ -108,34 +108,35 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-The Flight Booking API manages a set of real-world concepts related to commercial air travel. These concepts define the interactions between people, physical locations, aircraft, and the schedule.
+The Flight Management API manages a set of real-world concepts related to commercial air travel and ticket reservations. These concepts define the interactions between users, airports, flights, bookings, tickets, payments, and auxiliary notification records.
 
 **Users and Roles**
-The system interacts with **Users**. A User represents a person with an account in the system. Users are categorized into two types: **Customers**, who search for and book flights, and **Admins**, who manage the system's inventory.
+The system interacts with **Users**. A User represents a person with an account in the system. Users are categorized into two roles: **Customers**, who search for flights and manage their own bookings, and **Admins**, who can manage flights, inspect users, and access operational notification logs.
 
 **Locations and Routes**
-The world is organized into **Cities**. Each City contains one or more **Airports** (for example, a major city might have multiple terminals). These Airports serve as the fixed points for travel.
+The system uses **Airports** as the fixed origin and destination points for travel. Flight search is based on these airports and the requested departure date.
 
-**Fleet and Configuration**
-The airline operates a fleet of physical **Planes**. Each Plane is a unique physical asset identified by its registration and model. Crucially, a Plane is configured with specific **Plane Classes** (such as Economy or Business). A Plane Class defines the "static" limits of the aircraft, such as the total capacity (number of seats), row numbers, and baggage allowance for that specific tier.
+**Flights and Availability**
+A **Flight** represents a scheduled travel option between an origin airport and a destination airport. Each flight has timing information, a base price, and a status such as active, delayed, started, landed, cancelled, or inactive. Seat availability is checked before bookings are created so that users can reserve valid seats for a flight.
 
 **The Schedule**
-A **Flight** represents a scheduled event. It links a specific **Plane** to a specific **Origin Airport** and **Destination Airport** for a set departure and arrival time. A Flight essentially "activates" a Plane for a specific journey.
-* A City may have 0 or more Airports.
+A **Flight** connects an origin airport and a destination airport for a specific departure and arrival time. Flights can be searched and filtered by route and date.
 * An Airport may be the origin or destination for 0 or more Flights.
-* A Plane may be assigned to 0 or more Flights over time.
+* A Flight may have 0 or more Bookings.
+* A Flight can be created, updated, or deleted by an administrator.
 
 **Bookings and Transactions**
-A User can create a **Booking** to secure their travel. A Booking acts as a "transaction folder" that tracks the payment status (`RESERVED` vs `CONFIRMED`) and the total price.
-A Booking contains one or more **Tickets**. A Ticket represents the right of a single specific passenger to fly. Each Ticket is linked to a specific Flight and occupies exactly one seat in a specific **Plane Class**.
+A User can create a **Booking** to secure travel for one or more passengers. A Booking tracks the reservation status, payment state, associated user, associated flight, and total price.
+A Booking contains one or more **Tickets**. A Ticket represents the right of a single passenger to fly and stores passenger details, seat information, ticket class, and price.
 * A User can have 0 or more Bookings.
 * A Booking must contain at least 1 Ticket.
-* The number of confirmed Tickets for a specific Plane Class cannot exceed that Class's capacity.
+* A Payment operation can confirm or update the payment status of a Booking.
 
-**Crew Management**
-The system also tracks **Crew** members (Pilots, Flight Attendants). Crew members are distinct from Users and are assigned to work on Flights.
-* A Flight may have multiple Crew members assigned to it.
-* A Crew member may be assigned to 0 or more Flights.
+**Auxiliary Notifications**
+The system also uses an **Auxiliary Notification Service**. This service receives booking lifecycle events from the main API, stores notification records in its own database, runs a scheduled sweep every 10 minutes, and allows administrators to inspect these logs through the client and API.
+* A Booking event may generate 0 or more notification records.
+* The auxiliary service stores logs separately from the main flight management database.
+* The scheduled sweep can call protected main API endpoints for operational cleanup tasks.
 
 ### Conceptual Diagram
 
@@ -161,13 +162,13 @@ Describe at least one client and one service that could use your Web API. You mu
 
 Clients:
 
-A web application is provided to passengers, allowing them to browse available flights, view real-time ticket prices, and reserve seats with personalized meal preferences. This frontend client directly consumes the airline’s API to retrieve current pricing, seat availability, and meal options, enabling users to make informed booking decisions in real time.
+A web application is provided to passengers, allowing them to search available flights, check seat availability, create bookings, pay reservations, cancel bookings, and manage their profile. This frontend client directly consumes the API to retrieve airport data, search results, booking information, payment status, and user account information.
 
 Services:
 
-An internal analytics service leverages the same API to collect revenue data, route profitability, and seat utilization metrics. Using this information, the service performs automated analysis to identify high-performing routes and capacity constraints, supporting financial planning and operational decisions. This is a machine-to-machine service that operates behind the scenes to drive data-driven decision-making.
+An auxiliary notification service uses the same ecosystem to receive booking lifecycle events from the main API. It stores event and notification records, simulates notification delivery, provides operational visibility for administrators through notification logs, and runs a scheduled sweep every 10 minutes to perform cleanup checks through the main API.
 
-Additionally, an internal procurement service uses the API to access flight-specific demand forecasts and seat occupancy trends, enabling predictive fuel ordering based on actual and projected passenger volumes. This service also operates as a machine-to-machine component, using API data to optimize supply chain operations.
+Additionally, a future analytics service could use the API to access booking, payment, and flight utilization data. This would allow the organization to analyze popular routes, booking demand, and operational trends without changing the main API responsibilities.
 
 ---
 
@@ -190,11 +191,11 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-A similarly functioning API to our Flight Booking System would be Amadeus for Developers Travel API. This travel API allows you to access information from over 400 airlines as well as 150,000 hotels and 300,000 tours & activities. The information accessed through the API can be used to develop variety of travel related applications.
+A similarly functioning API to our Flight Management System would be Amadeus for Developers Travel API. This travel API allows applications to access travel-related data such as flight offers, airports, airline information, hotels, and activities. The information accessed through the API can be used to develop a variety of travel-related applications.
 
-Similarly to our Flight Booking System Web API, Amadeus API offers functionality to search flight offerings by cities or airports. The flights can also be filtered by departure and arrival dates. Seating arrangements for different flights can be tracked through the API, which will handle parameters such as seat capacities for different airframes and ensure that ticket reservations for a given flight never exceed the seating capacity in each of the seating classes.
+Similarly to our Flight Management System Web API, Amadeus API offers functionality to search flight offerings by locations, dates, passengers, and travel class. This resembles the search and availability part of our system, where users search flights by airport and date before creating a booking.
 
-Amadeus API also supports similar bookings and transactions -functionality to our API. Through Amadeus, reservations for tickets can be made, tracked and cancelled. Apart from reservation functions Amadeus also offers full functionality to integrate external payment systems. This external payment functionality has been left out on our Flight Booking System API as the scope of the API is focused primarily on the Booking and Inventory API.
+Amadeus API also supports booking and transaction-related functionality. Through Amadeus, reservations can be priced, created, tracked, and cancelled depending on the selected API product. Our project implements a smaller version of this idea by supporting bookings, tickets, cancellation, and a mock payment endpoint for confirming booking payment status.
 
 Amadeus APIs are classified as REST APIs and use JSON (JavaScript Object Notation) as data format. This information is provided as part of the API descriptions. Amadeus REST APIs can also be classified as CRUD-style, due to operating with HTTP methods such as POST, GET and DELETE. These methods can be seen through examples given in the Amadeus for Developers GitHub page (Source: [amadeus4dev/amadeus-python: Python library for the Amadeus Self-Service travel APIs](https://github.com/amadeus4dev/amadeus-python/tree/master)).
 
