@@ -163,24 +163,16 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-**GUI layout description (diagram placeholder + implementation mapping)**
+![GUI flights page](uploads/GUI_layout_flights.png)
 
-Recommended diagram blocks:
-- **Top navigation / app shell**: route links, auth state, logout.
-- **Main content area**:
-  - Flight Search page (filters + result cards)
-  - Booking Wizard page (stepper: flight -> passengers -> review)
-  - Bookings page (list + detail dialog + actions)
-  - Payment page (booking summary + payment form)
-  - Profile page (user information update form)
-  - Admin panel (user list, flight CRUD tools, auxiliary logs)
+![GUI bookings page](uploads/GUI_layout_bookings.png)
 
-Current implemented screen groups:
-- Public screens: `Flights`, `Book New`, `Access Account`
-- Protected user screens: `Bookings`, `Payment`, `Profile`
-- Admin operations screen: `Admin`
+![GUI profile page](uploads/GUI_layout_profile.png)
 
-> Add final GUI screenshot(s) and/or wireframe image below this paragraph when available.
+![GUI access page](uploads/GUI_layout_access.png)
+
+![GUI admin page](uploads/GUI_layout_admin.png)
+
 
 ---
 
