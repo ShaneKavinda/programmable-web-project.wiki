@@ -144,8 +144,6 @@ Provide a use case diagram of your application. For each case, specify which is 
     - Actor: Admin
     - API resources: `GET /api/aux/notifications`
 
-> Diagram note: A use-case diagram should include at least two actors (**Passenger**, **Admin**) and connect each use case above to its corresponding API resource operations.
-
 ---
 
 
