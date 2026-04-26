@@ -163,7 +163,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-![Client layout diagram](uploads/Client_layout_diagram)
+![Client layout diagram](uploads/Client_layout_diagram.png)
 
 ---
 
