@@ -402,4 +402,5 @@ All generated suggestions were manually reviewed, adapted, and validated against
 | Auxiliary service event logging and SQLite persistence |                      Can Baturlar                      |         5h         | 
 | Refactoring API booking resource    | Shane Dalumura Hettige   | 2h  |
 | Refactoring API User resource (deprecate login based authentication)  | Shane Dalumura Hettige | 5h|
-| Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara |         6h         | 
+| Sweep scheduler integration, testing and wiki writing | Can Baturlar, Shane Dalumura Hettige, Tuukka Palovaara |         6h         |
+| Diagram creation and wiki updating | Tuukka Palovaara |         5h         | 
