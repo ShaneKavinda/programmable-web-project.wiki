@@ -267,12 +267,25 @@ Implemented features demonstrated by the running client:
 
 Run and build scripts are provided via `npm` in the client project (`npm run dev`, `npm run build`, `npm run lint`, `npm run preview`).
 
-> Add screenshots here:
-> 1) Flight search screen  
-> 2) Booking wizard screen  
-> 3) Bookings/payment screen  
-> 4) Profile screen  
-> 5) Admin panel screen
+1) Flight search screen
+
+![Flight search screen](uploads/Client_screenshot_1.png)
+
+2) Booking wizard screen
+
+![Booking wizard screen](uploads/Client_screenshot_2.png)
+
+3) Bookings/payment screen
+
+![Bookings/payment screen](uploads/Client_screenshot_3.png)
+
+4) Profile screen
+
+![Profile screen](uploads/Client_screenshot_4.png)
+
+5) Admin panel screen
+
+![Admin panel screen](uploads/Client_screenshot_5.png)
 
 ---
 
