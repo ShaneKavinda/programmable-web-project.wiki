@@ -97,12 +97,8 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-![Use case diagram](uploads/Use_case_diagram.png)
 
----
-
-
-**Use case discussion (mapped to API resources)**
+**Use cases with API resources**
 
 1. **Search available flights**
    - Actor: Passenger
@@ -143,6 +139,8 @@ Provide a use case diagram of your application. For each case, specify which is 
 10. **Admin auxiliary notification monitoring**
     - Actor: Admin
     - API resources: `GET /api/aux/notifications`
+
+![Use case diagram](uploads/Use_case_diagram.png)
 
 ---
 
