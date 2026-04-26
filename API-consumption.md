@@ -342,18 +342,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-**Service communication diagram description (to draw)**
-
-Use the following communication flow in the diagram:
-
-1. **Client app** sends booking/payment actions to **Main API**.
-2. **Main API** processes domain logic and persists core data in **PostgreSQL**.
-3. After booking/payment/cancel actions, **Main API** sends event payloads to **Auxiliary Service** (`POST /api/events`).
-4. **Auxiliary Service** stores notification records in **SQLite**.
-5. **Admin client** requests auxiliary logs via **Main API** (`GET /api/aux/notifications`), which proxies data from auxiliary service.
-6. Optional scheduler in **Auxiliary Service** calls **Main API** admin endpoints for unpaid booking sweep and flight status updates.
-
-> Add final architecture image under this paragraph.
+![Service communication diagram](uploads/Service_communication_diagram.png)
 
 ---
 ## Auxiliary service implementation
