@@ -9,7 +9,7 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 In this section students must design and implement the database structure (mainly the data model).
 
 In this section you must implement:
@@ -19,7 +19,7 @@ In this section you must implement:
 <li>Data models access methods (if needed)</li>
 <li>Populating the database using the models you have created</li>
 <ul>
-</bloquote>
+</blockquote>
 <strong>In this section you should aim for a high quality small implementation instead of implementing a lot of features containing bugs and lack of proper documentation.</strong>
 <h3>SECTION GOALS:</h3>
 <ol>
@@ -37,9 +37,9 @@ In this section you must implement:
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 5 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -53,7 +53,7 @@ You can get a maximum of 5 points after completing this section. More detailed e
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Describe your database. The documentation must include:
 <ul>
 <li>A name and a short description of each database model. Describe in one or two sentences what the model represents.</li>
@@ -71,7 +71,7 @@ You can use the table skeleton provided below
 
 For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -79,69 +79,70 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ### Users Table
 
-Users table includes the necessary data for storing the users information. First and last name, email and password are required from the user. A unique Id will be assigned to the user. User will also be assigned a role (user/admin) that affects given users permissions on the system. Created_at and updated_at are system generated timestamps of given events.
+Users table includes the necessary data for storing user identity information. First name, last name and email are required from the user. A unique ID is assigned to each user. Created_at and updated_at are system generated timestamps of given events.
 
 |       **Name**        |    **Type**    |       **Restrictions**        |        **Description**        |  **Characteristics**  |       **Links**       |
 |:---------------------:|:--------------:|:-----------------------------:|:-----------------------------:|:---------------------:|:---------------------:|
-| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute  | Uniquenes, default... | keys and foreign keys |
-|          id           |      UUID      |               -               | Unique idenifier for the user |      Primary key      |           -           | 
-|       firstName       |    varchar     |           Not Null            |       User's first name       |           -           |           -           | 
-|       lastName        |    varchar     |           Not Null            |       User's last name        |           -           |           -           | 
+| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute  | Uniqueness, default... | keys and foreign keys |
+|          id           |      UUID      |               -               | Unique identifier for the user |      Primary key      |           -           | 
+|       firstname       |    varchar     |           Not Null            |       User's first name       |           -           |           -           | 
+|       lastname        |    varchar     |           Not Null            |       User's last name        |           -           |           -           | 
 |         email         |    varchar     |           Not Null            |     User's email address      |        Unique         |           -           | 
-|     password_hash     |    varchar     |           Not Null            |    Hashed password string     |           -           |           -           | 
-|         role          |     enum       |      'admin', 'customer'      |    User's permission level    |           -           |           -           | 
 |      created_at       |   timestamp    |               -               |     Account creation date     |           -           |           -           | 
 |      updated_at       |   timestamp    |               -               |     Account updated date      |           -           |           -           | 
 
 ### Bookings Table
 
-Bookings table includes the data that is linked to a specific flight booking that the user has made. A unique id is generated for each booking. Created_at and updated_at are system generated timestamps. User_id is linked to a single user defined in the Users table. Flight_id similarly linked to a certain flight assigned to a booking. Total_price and booking_status are informative fields displayed to the user. Note that a single booking that include multiple tickets.
+Bookings table includes the data that is linked to a specific flight booking that the user has made. A unique id is generated for each booking. Created_at and updated_at are system generated timestamps. User_id is linked to a single user defined in the Users table. Flight_id is similarly linked to a certain flight assigned to a booking. Total_price and booking_status are informative fields displayed to the user. Note that a single booking can include multiple tickets.
 
 |       **Name**        |    **Type**    |           **Restrictions**           |       **Description**        |  **Characteristics**  |         **Links**         |
 |:---------------------:|:--------------:|:------------------------------------:|:----------------------------:|:---------------------:|:-------------------------:|
-| Name of the attribute | Attribute type |    Values that the type can take     | Description of the attribute | Uniquenes, default... |   keys and foreign keys   |
+| Name of the attribute | Attribute type |    Values that the type can take     | Description of the attribute | Uniqueness, default... |   keys and foreign keys   |
 |          id           |      UUID      |                  -                   |  Unique booking identifier   |      Primary key      |             -             | 
 |        user_id        |      UUID      |                  -                   |    User who made booking     |           -           |  Foreign Key to users.id  | 
 |       flight_id       |      UUID      |                  -                   |      The flight booked       |           -           | Foreign Key to flights.id | 
-|        status         |    enum        | 'RESERVED', 'CONFIRMED', 'CANCELLED' |  Payment/Reservation status  |           -           |             -             | 
+|      total_price      |   decimal      |               Not Null               |    Total price of booking    |           -           |             -             | 
+|    booking_status     |    enum        | 'booked', 'paid', 'cancelled', 'refunded' |  Payment/Reservation status  | Default: 'booked'     |             -             | 
 |      created_at       |   timestamp    |                  -                   |    Booking creation date     |           -           |             -             | 
 |      updated_at       |   timestamp    |                  -                   |     Booking updated date     |           -           |             -             | 
 
 ### Tickets Table
 
-Tickets table includes data of specific ticket. Each ticket is assigned a unique ID and tickets are connected to bookings table via booking_id field. Note that multiple tickets can connect to the same booking id. Passenger_name and passenger_passport_num are required fields from the user when making a new booking. Seat_number and price will be system generated based on the seat_class fields option. Created_at and updated_at include timestamps of given events.
+Tickets table includes data of a specific ticket. Each ticket is assigned a unique ID and tickets are connected to bookings table via booking_id field. Note that multiple tickets can connect to the same booking id. Passenger first name, passenger last name and passenger_passport_num are required fields from the user when making a new booking. Seat_num and price are generated based on the booking data and selected seat_class option. Created_at and updated_at include timestamps of given events.
 
 |        **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |         **Links**          |
 |:----------------------:|:--------------:|:-----------------------------:|:----------------------------:|:---------------------:|:--------------------------:|
-| Name of the attribute  | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
+| Name of the attribute  | Attribute type | Values that the type can take | Description of the attribute | Uniqueness, default... |   keys and foreign keys    |
 |           id           |      UUID      |               -               |   Unique ticket identifier   |      Primary key      |             -              | 
 |       booking_id       |      UUID      |               -               |   Parent booking reference   |           -           | Foreign Key to bookings.id | 
-|     passenger_name     |    varchar     |               -               |      Name on the ticket      |           -           |             -              | 
+|    passenger_fname     |    varchar     |           Not Null            |  Passenger first name        |           -           |             -              | 
+|    passenger_lname     |    varchar     |           Not Null            |  Passenger last name         |           -           |             -              | 
 | passenger_passport_num |    varchar     |               -               |    Passenger ID document     |           -           |             -              | 
-|      seat_number       |    varchar     |               -               |   Assigned seat (Ex: 12A)    |           -           |             -              | 
-|        ticket_class    |      enum      |'ECONOMY', 'BUSINESS', 'FIRST' |   Class tier for a ticket    |           -           |             -          	  | 
+|        seat_num        |    varchar     |               -               |   Assigned seat (Ex: 12A)    |           -           |             -              | 
+|        flight_id       |      UUID      |               -               |   Flight linked to ticket    |           -           | Foreign Key to flights.id  | 
 |         price          |    decimal     |               -               |     Price of the ticket      |           -           |             -              | 
 |       created_at       |   timestamp    |               -               |     Ticket creation date     |           -           |             -              | 
 |       updated_at       |   timestamp    |               -               |     Ticket updated date      |           -           |             -              | 
+|       seat_class       |      enum      | 'economy', 'business', 'first' |   Class tier for a ticket    | Default: 'economy'    |             -              | 
 
 ### Flights Table
 
-Fligts table includes a unique ID assigned to the given flight. The flight code is system generated identifier for the flight. Origin and destination airport as well as departure and arrival time store important flight route data and also affects what kind of flights are available for booking to the user. Base_price showcases the starting price for the ticket and flight_status displays live status data from the given flight. Created_at and updated_at are system generated timestamps.
+Flights table includes a unique ID assigned to the given flight. The flight code is system generated identifier for the flight. Origin and destination airport as well as departure and arrival time store important flight route data and also affects what kind of flights are available for booking to the user. Base_price showcases the starting price for the ticket and status displays live status data from the given flight. Created_at and updated_at are system generated timestamps.
 
 |        **Name**        |    **Type**    |          **Restrictions**           |       **Description**        |  **Characteristics**  |         **Links**          |
 |:----------------------:|:--------------:|:-----------------------------------:|:----------------------------:|:---------------------:|:--------------------------:|
-| Name of the attribute  | Attribute type |    Values that the type can take    | Description of the attribute | Uniquenes, default... |   keys and foreign keys    |
+| Name of the attribute  | Attribute type |    Values that the type can take    | Description of the attribute | Uniqueness, default... |   keys and foreign keys    |
 |           id           |      UUID      |                  -                  |   Unique flight identifier   |      Primary key      |             -              | 
 |      flight_code       |    varchar     |                  -                  |       Code (Ex: AY123)       |           -           |             -              | 
 |   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   			| 
 | destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     			| 
 |       base_price       |    decimal     |                  -                  |  Starting price for ticket   |           -           |             -              | 
-|       flight_status    |    enum        | 'active','inactive','started','en_route','landed', 'cancelled','delayed' |    Current flight status     |           -           |    -              | 
+|         status         |    enum        | 'active','inactive','started','en_route','landed', 'cancelled','delayed' |    Current flight status     | Default: 'active'     |    -              | 
 |       created_at       |   timestamp    |                  -                  |  Flight data creation date   |           -           |             -              | 
 |       updated_at       |   timestamp    |                  -                  |   Flight data updated date   |           -           |             -              | 
 
 ## Database Diagram
-![Flight System Database Diagram](uploads/flight_system_db_final.png)
+![Flight System Database Diagram](uploads/db-diagram-final.png)
 
 ---
 
@@ -151,7 +152,7 @@ Fligts table includes a unique ID assigned to the given flight. The flight code 
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <strong>The code repository must contain: </strong>
 <ol>
 <li>The ORM models and functions</li>
@@ -169,7 +170,7 @@ Fligts table includes a unique ID assigned to the given flight. The flight code 
 <li> If you are using python a `requirements.txt` with the dependencies</li>
 </ol>
 
-</bloquote>
+</blockquote>
 
 </details>
 

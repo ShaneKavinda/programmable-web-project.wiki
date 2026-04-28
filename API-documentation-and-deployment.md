@@ -9,14 +9,15 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
-In this chapter, the students are going to make the API available for others to use. To that end, they are going to write documentation and deploy the API in a network infrastucture to make it available for others to sue
+<blockquote>
+In this chapter, the students are going to make the API available for others to use. To that end, they are going to write documentation and deploy the API in a network infrastructure to make it available for others to use
 
 <h3>SECTION GOALS: </h3>
 <ul>
 <li>Write API documentation</li>
-<li>Deploy an API in an infrastucture (either Docker or server)</li>
+<li>Deploy an API in an infrastructure (either Docker or server)</li>
 </ul>
+</blockquote>
 
 </details>
 
@@ -26,9 +27,9 @@ In this chapter, the students are going to make the API available for others to 
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 19 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 19 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -43,7 +44,7 @@ You can get a maximum of 19 points after completing this section. More detailed 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <p>Use any of the tools presented in Exercise 3 to document the API. 
 
 For all resources you must cover:
@@ -61,7 +62,7 @@ For all resources you must cover:
 <li>If you are extending other profiles, do not forget to link to the extended profile.</li></ul></li>
 </ul>
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -76,7 +77,7 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 
 # Web API deployment
 
-**NOTE: This section might have some changes along the course, please stay tunned to possible modifications. They will be discussed in Discord / Lovelace**
+**NOTE: This section might have some changes along the course, please stay tuned to possible modifications. They will be discussed in Discord / Lovelace**
 
 
 ## Deployment architecture
@@ -86,11 +87,11 @@ https://github.com/ShaneKavinda/programmable-web-project/blob/main/ticket_manage
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You must provide an architecture diagram of the system ready for production deployment, including all the different components as well as their connections. 
 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -107,22 +108,22 @@ You must provide an architecture diagram of the system ready for production depl
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 List all components you are using and a description of the role and functionality that this component has in the system. Explain why this component is necessary for and list alternatives. 
 
-</bloquote>
+</blockquote>
 
 </details>
 
 ---
 
-|**Component** | **Description** | **Purpose** |
-|:-------------------------:|:--------------:|:--------------:|
-| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | This component provides user with intuitive UI and allows for easy testing of the system |
-| Ticket management system | Business logic which includes handling the API communication as well as organizing the flight bookings and storing and managing the data | This component provides the main backend logic for system to function |
-| Database | Main database for storing the information about flights, bookings and tickets | This component provides the data layer for the system |
-| Notification auxiliary service | Auxiliary service for maintaining a log about the system events | This component provides a loggin function accessable with admin API key |
-| Local database | A local database for storing the logs created by auxiliary service | This component provides means to store the log data created by the notification auxiliary service |
+|**Component** | **Description** | **Purpose** | **Possible alternatives** |
+|:-------------------------:|:--------------:|:--------------:|:--------------:|
+| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | This component provides users with an intuitive UI and allows for easy testing of the system | Plain HTML/JavaScript, Vue, Angular, or a mobile client |
+| Ticket management system | Backend service which handles API communication, flight bookings, tickets, payments, users and notification log proxying | This component provides the main backend logic for the system to function | Django REST Framework, FastAPI, Spring Boot, or Node.js/Express |
+| Database | Main database for storing information about flights, bookings, tickets and users | This component provides the data layer for the system | MySQL, MariaDB, SQLite, or another relational database |
+| Notification auxiliary service | Auxiliary service for maintaining logs about system events and running scheduled cleanup tasks | This component provides logging functionality accessible with admin API key | Message queue worker, serverless function, Celery worker, or integrated backend module |
+| Local database | A local database for storing the logs created by auxiliary service | This component provides a way to store the log data created by the notification auxiliary service | PostgreSQL table, external logging service, file-based logs, or cloud logging storage |
 
 
 ---
@@ -134,24 +135,24 @@ List all components you are using and a description of the role and functionalit
 :computer: Content that must be included in this section
 </summary>
 
-<bloquote>
-You must deploy the Wep API in environment similar to the one proposed in Exercise 3 and show that is working
+<blockquote>
+You must deploy the Web API in an environment similar to the one proposed in Exercise 3 and show that it is working
 &nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 <strong>The code repository must contain: </strong>
 <ol>
-	<li>Scripts needed to setup the environment and deploy the web apit&nbsp;</li>
+	<li>Scripts needed to setup the environment and deploy the web API&nbsp;</li>
 	<li>Software needed to create and maintain the certificates </li>
 	<li>A <a href="doc/README.md">README.md</a> file containing:
 		<ul>
 			<li>List of components that must be installed</li>
 			<li>How to setup the environment</li>
 			<li>How to deploy the web api into the environment</li>
-			<li>How to run the different tests to check that your environment is properly configure</li>
+			<li>How to run the different tests to check that your environment is properly configured</li>
 		</ul>
 	</li>
 </ol>
 <strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or created by AI.</strong>
-</bloquote>
+</blockquote>
 
 </details>
 

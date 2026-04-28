@@ -11,7 +11,7 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 In this section we would like that you reflect about the work you have done during the course.
 <h3>SECTION GOALS:</h3>
 <ul>
@@ -20,7 +20,7 @@ In this section we would like that you reflect about the work you have done duri
 </ul>
 Reflection is individual, so each student must fill his/her own reflection section. 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -32,9 +32,9 @@ Reflection is individual, so each student must fill his/her own reflection secti
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 5 points after completing the Analysis and Reflection section. More information in Lovelace return box for Final deadline.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -56,10 +56,10 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -77,10 +77,10 @@ Explain how you would improve your RESTful API and your client application. Try 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Discuss in this section the things that you would have done differently if you started the project after this course ends.
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -99,10 +99,10 @@ Discuss in this section the things that you would have done differently if you s
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Comment where you encountered the main difficulties while doing your project work. Discuss about the easiest/most difficult parts of the project. Provide convincing statements.
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -118,11 +118,11 @@ Comment where you encountered the main difficulties while doing your project wor
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?
 
 
-</bloquote>
+</blockquote>
 
 </details>
 

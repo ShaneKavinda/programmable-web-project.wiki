@@ -9,14 +9,14 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
-In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. Please, remember that the API should be use a Resource Oriented Architecture</strong>
+<blockquote>
+In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. Please, remember that the API should use a Resource Oriented Architecture</strong>
 <h3>CHAPTER GOALS</h3>
 <ul>
 <li>Implement a RESTful API</li>
 <li>Write tests for the API</li>
 </ul>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -26,9 +26,9 @@ In this section you must implement a RESTful API. <strong>The minimum requiremen
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 21 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 21 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -43,10 +43,10 @@ You can get a maximum of 21 points after completing this section. More detailed 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
-A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment. 
+<blockquote>
+A list of all resources. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment. 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -54,21 +54,26 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-| bookings | /api/bookings | Resource handles creating new bookings as well as viewing a list of users own bookings | POST, GET | Blueprint: bookings (booking_bp) |
-| bookings | /api/bookings/<uuid:booking_id> | Updates a previously made booking | PUT | Blueprint: bookings (booking_bp) |
-| bookings | /api/bookings/<uuid:booking_id> | Cancels a previously made booking | DELETE | Blueprint: bookings (booking_bp) |
-| bookings | /api/bookings/<uuid:booking_id> | Gets information of a particular booking a user has made | GET | Blueprint: bookings (booking_bp) |
-| bookings | /api/bookings/availability | Gets information of seat availability in a particular flight | GET | Blueprint: bookings (booking_bp) |
-| flights | /api/flights/airports | Gets information of available airports | GET | Blueprint: flights (flight_bp) |
-| flights | /api/flights/search | Searches for available flights | GET | Blueprint: flights (flight_bp) |
-| flights | /api/flights | Adds a new flight to the system. Adminstrative privileges are needed for this function | POST | Blueprint: flights (flight_bp) |
-| flights | /api/flights/<uuid:flight_id> | Deletes a flight previously added to the system. Adminstrative privileges are needed for this function | DELETE | Blueprint: flights (flight_bp) |
-| payments | /api/payments | Handles a mockup payment transaction | POST | Blueprint: payments (payment_bp) |
-| users | /api/users/register | Registers a new user to the system | POST | Blueprint: users (user_bp) |
-| users | /api/users/login | Allows pre-registered users to login to the system | POST | Blueprint: users (user_bp) |
-| users | /api/users/me | Gets user information of the currently logged in user | GET | Blueprint: users (user_bp) |
-| users | /api/users/me | Updates user information of currently logged in user | PATCH | Blueprint: users (user_bp) |
-| users | /api/users/ | Gets information of all users who have registered in to the system. Adminstrative privileges are needed for this function | GET | Blueprint: users (user_bp) |
+| root | `/` | Provides API information and links to main endpoint groups | GET | Blueprint: root (root_bp) |
+| health | `/health` | Provides service health check information | GET | Blueprint: root (root_bp) |
+| users | `/api/users/<uuid:user_id>/token` | Issues a scoped token for an existing user ID | GET | Blueprint: users (user_bp) |
+| users | `/api/users/me` | Gets the profile of the current token user | GET | Blueprint: users (user_bp) |
+| users | `/api/users/me` | Updates the profile of the current token user | PATCH | Blueprint: users (user_bp) |
+| users | `/api/users/` | Gets paginated information about all users. Administrative privileges are needed for this function | GET | Blueprint: users (user_bp) |
+| flights | `/api/flights/airports` | Gets information about available airports | GET | Blueprint: flights (flight_bp) |
+| flights | `/api/flights/search` | Searches for available flights using filters such as airport, date, status and pagination | GET | Blueprint: flights (flight_bp) |
+| flights | `/api/flights/` | Adds a new flight to the system. Administrative privileges are needed for this function | POST | Blueprint: flights (flight_bp) |
+| flights | `/api/flights/<uuid:flight_id>` | Gets information about a single flight | GET | Blueprint: flights (flight_bp) |
+| flights | `/api/flights/<uuid:flight_id>` | Updates a flight. Administrative privileges are needed for this function | PUT | Blueprint: flights (flight_bp) |
+| flights | `/api/flights/<uuid:flight_id>` | Deletes a flight from the system. Administrative privileges are needed for this function | DELETE | Blueprint: flights (flight_bp) |
+| bookings | `/api/bookings/` | Creates a new booking | POST | Blueprint: bookings (booking_bp) |
+| bookings | `/api/bookings/` | Lists bookings owned by the current token user | GET | Blueprint: bookings (booking_bp) |
+| bookings | `/api/bookings/<uuid:booking_id>` | Gets information about a particular booking owned by the current token user | GET | Blueprint: bookings (booking_bp) |
+| bookings | `/api/bookings/<uuid:booking_id>` | Updates a previously made booking | PUT | Blueprint: bookings (booking_bp) |
+| bookings | `/api/bookings/<uuid:booking_id>` | Cancels a booking. Owners use a bearer token and admins can use the admin API key | DELETE | Blueprint: bookings (booking_bp) |
+| bookings | `/api/bookings/availability` | Gets information about seat availability for a particular flight | GET | Blueprint: bookings (booking_bp) |
+| payments | `/api/payments/` | Handles a mock payment transaction and confirms a booking payment | POST | Blueprint: payments (payment_bp) |
+| auxiliary notifications | `/api/aux/notifications` | Fetches notification logs from the auxiliary service. Administrative privileges are needed for this function | GET | Blueprint: notification_logs (notification_logs_bp) |
 
 ---
 
@@ -78,7 +83,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <strong>The code repository must contain: </strong>
 <ol>
 	<li>The source code for the RESTful API&nbsp;</li>
@@ -99,7 +104,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -114,7 +119,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <strong>The code repository must contain: </strong>
 <ol>
 	<li>The code to test your RESTful API (Functional test)
@@ -138,7 +143,7 @@ Do not forget to include in the <a href="doc/README.md">README.md</a> the instru
 Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
 
 In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -210,21 +215,21 @@ The comprehensive testing approach ensured robust error handling, proper validat
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Explain briefly how your API meets REST principles. Focus specially in presenting the 4 principles: <strong>Addressability, Uniform interface, Statelessness and Connectedness</strong>. Provide examples (e.g. how does each HTTP method work in your API). 
-</bloquote>
+</blockquote>
 
 </details>
 
 ---
 
-The API app includes several resources that are exposed to the user by URIs. These URIs are unique for each resource and they aim to provide consumers a consistent way to access manipulate the resources. This aims to provice addressability and a uniform interface for the API clients. Such URIs handle resource manipulations for example for users, flights, bookings and payments in the system.
+The API app includes several resources that are exposed to the user by URIs. These URIs are unique for each resource and they aim to provide consumers a consistent way to access and manipulate the resources. This aims to provide addressability and a uniform interface for the API clients. Such URIs handle resource manipulations for example for users, flights, bookings and payments in the system.
 
 The endpoints use standard GET, POST, PUT and DELETE methods. GET method is used for example for fetching flight or user information. POST is used in the app for creating resources such as users or flights. For updating for example user or booking info, PUT and PATCH methods are used. DELETE method is also used to delete bookings and flights from the system.
 
 The system aims for statelessness by having each request contain all necessary information. Authentication is also included in each request in the authorization header. The design also follows typical HTTP status code specifications. Use of codes such as 200 for OK, 201 for created, 400 for bad request and 401 for unauthorized have been added.
 
-Using predictable URLs for the resources, standard HTTP semantics and JSON format also aim to provide an intuitive systems that is connective.
+Using predictable URLs for the resources, standard HTTP semantics and JSON format also aim to provide an intuitive system that is connective.
 
 ---
 
@@ -234,9 +239,9 @@ Using predictable URLs for the resources, standard HTTP semantics and JSON forma
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Details on extra features</strong>
 </summary>
-<bloquote>
+<blockquote>
 This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -246,9 +251,9 @@ This section lists the additional features that will be graded as part of the AP
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used URL converters</strong>
 </summary>
-<bloquote>
+<blockquote>
 Write a short rationale of how URL converters are used, including your thoughts on the possible trade-offs. Go through all URL parameters in your API and describe whether they use a converter, what property is used for converting, or why it's not using a converter.
-</bloquote>
+</blockquote>
 </details>
 
 ---
@@ -272,24 +277,26 @@ Trade-off: converters make path IDs cleaner and safer, but query filters still r
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used JSON schema validation</strong>
 </summary>
-<bloquote>
+<blockquote>
 Write a short description of your JSON schemas, including key decision making for choosing how to validate each field. 
-</bloquote>
+</blockquote>
 </details>
 
 ---
 
-For Tickets model, JSON schema was defined for validation in models.py file.
+For booking and ticket creation, JSON schemas were defined in the booking schema file.
 
 | **Field** | **type** | **Rationale behind choosing that format** |
 |:---------:|:--------:|:-----------------------------------------:|
-|booking_id|string| a booking ID could be an alpha-numeric string e.g. GZ8873B|
-|passenger_name| string | A name of a passenger can be represented as a string e.g. J.Doe or John Doe |
-|passenger_passport_num| string | A passport number can be an alpha-numeric string e.g. N77366218 |
+|user_id|string/UUID| User ID is optional and links the booking to an existing user when provided |
+|flight_id|string/UUID| Flight ID identifies which flight the booking is created for |
+|booking_status|string| Booking status is limited to `booked`, `paid`, `cancelled`, or `refunded` |
+|passenger_fname| string | Passenger first name is validated as a short text field |
+|passenger_lname| string | Passenger last name is validated as a short text field |
+|passenger_passport_num| string | A passport number can be represented as an alphanumeric string e.g. N77366218 |
+|email| string | First passenger email is required for booking ownership and receipt information |
 |seat_num | string | A seat number can be an alphanumeric string e.g. 37F |
-|seat_class | string | The passenger could belong to "business", "first class" or "economy". These values are represented as strings |
-|flight_id| string | The flight identification number can be an alphanumeric string e.g. AY1254 |
-|price | number | The price of the ticket is represented as a number. For this project it is assumed that all prices are in Euros |
+|seat_class | string | The passenger can belong to `economy`, `business`, or `first`; these values are represented as strings |
 
 ---
 
@@ -299,9 +306,9 @@ For Tickets model, JSON schema was defined for validation in models.py file.
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented server side caching</strong>
 </summary>
-<bloquote>
+<blockquote>
 Explain your caching decisions here. Include an explanation for every GET method in your API, explaining what is cached (or why it is not cached), and how long is it cached (and why). If you are using manual cache clearing, also explain when it happens.
-</bloquote>
+</blockquote>
 </details>
 
 ---
@@ -318,26 +325,30 @@ performance comparison (response times are compared for the route /api/flights/a
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
 </summary>
-<bloquote>
+<blockquote>
 Explain your authentication scheme here. Describe the authentication requirements for each resource in your API, and your reasoning for the decisions. In addition, provide a plan for how API keys will be distributed, even if the distribution is not currently implemented.
-</bloquote>
+</blockquote>
 </details>
 
 ---
 
-System allows users to register and afterwards login to their account. Upon creation, users are also assigned a role. Users can either be regular users or admin users.
+The system issues scoped tokens for existing users through the `/api/users/<uuid:user_id>/token` endpoint. Users can then use the token to access their own profile, bookings and payments. Administrative operations are protected separately with an admin API key.
 
-Roles dictate which functions users can invoke via API endpoints. These role verifications are done via a token_required function. JWT authorization tokens are used to enforce the role requirements. These tokens are created and passed as authorization headers. Tokens are verified to ensure user is trying to access the function with a proper role assigned.
+Token scopes dictate which functions users can invoke via API endpoints. These scope verifications are done via a token_required function. JWT authorization tokens are used to enforce the access requirements. These tokens are created and passed as authorization headers. Tokens are verified to ensure the user is trying to access a function covered by the token scope.
 
-A separate function called admin_required also exists. This function is used to check that a user trying to access admin functionality is assigned admin role.
+A separate function called admin_required also exists. This function is used to check that a request trying to access admin functionality provides the configured admin API key.
 
-Functions requiring adminstrative role are the following:
+Functions requiring the admin API key are the following:
 
-Add flight, delete flight, get all users
+Add flight, update flight, delete flight, get all users, get auxiliary notification logs, and cancel any user's booking as an administrator.
 
-Functions requiring being logged in are the following:
+Functions requiring a bearer token are the following:
 
-Create booking, list bookings, update booking, cancel booking, get booking, get seat availability, get airports, search flights, add flight (logged in as admin), delete flight (logged in as admin), process payment, get current user, update current user, get all users (logged in as admin)
+List own bookings, get own booking details, update own booking, cancel own booking, process payment, get current user, and update current user.
+
+Public functions are the following:
+
+Root API information, health check, issue token by user id, get airports, search flights, get a single flight, create booking, and get seat availability.
 
 ---
 

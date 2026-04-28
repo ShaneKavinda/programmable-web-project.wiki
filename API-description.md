@@ -9,8 +9,8 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
-This chapter must provide a good overview of the Web API that your group is going to develop during the course, and some insight into the (imaginary) microservice architecture it will be a part of. You should not focus in implementation aspects such as database structure,  interfaces or the request/responses formats. We recommend that you look into existing APIs (see Related work below) before writing the description for your own API. test
+<blockquote>
+This chapter must provide a good overview of the Web API that your group is going to develop during the course, and some insight into the (imaginary) microservice architecture it will be a part of. You should not focus in implementation aspects such as database structure, interfaces or the request/responses formats. We recommend that you look into existing APIs (see Related work below) before writing the description for your own API.
 
 <h3>Chapter GOALS:</h3>
 <ol>
@@ -18,7 +18,7 @@ This chapter must provide a good overview of the Web API that your group is goin
 <li>Describe the project topic API</li>
 <li>Describe how the API would be used as part of a larger architecture</li>
 </ol>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -29,9 +29,9 @@ This chapter must provide a good overview of the Web API that your group is goin
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 5 points after completing this Chapter. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -44,7 +44,7 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 
 Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
 
@@ -54,7 +54,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 <em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -62,7 +62,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 The **Flight Management System Web API** is a RESTful interface designed to manage the core business logic of a flight ticket management system. It serves as the central backend for managing users, flight search data, bookings, tickets, and payment status.
 
-The main functionality of this API is to expose endpoints that allow users to register and access their account, search for available flights between airports, view seat availability, create bookings for one or more passengers, pay for reservations, cancel bookings, and update their own profile information. Additionally, the API provides administrative capabilities for managing flights, viewing registered users, and accessing auxiliary notification logs.
+The main functionality of this API is to expose endpoints that allow users to obtain a scoped access token for an existing account, search for available flights between airports, view seat availability, create bookings for one or more passengers, pay for reservations, cancel bookings, and update their own profile information. Additionally, the API provides administrative capabilities for managing flights, viewing registered users, and accessing auxiliary notification logs.
 
 ### The Larger Ecosystem
 This API is designed to operate as the backend component of a larger, distributed **Travel Management Architecture**. While this project focuses specifically on the **Flight Booking and Ticket Management API**, in a real-world production environment, this API would interact with several other components:
@@ -91,7 +91,7 @@ By abstracting these business rules behind a clean RESTful interface, the API al
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Identify and define the main concepts and describe the relations among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
 A description of the main concepts for the Forum API could be:
 
@@ -102,7 +102,7 @@ Include a diagram which shows the relations among concepts.
 This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -152,9 +152,9 @@ The following diagram illustrates the relationships between these entities.
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -180,12 +180,12 @@ Additionally, a future analytics service could use the API to access booking, pa
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Find at least one API that resembles the functionality provided by yours. Provide a link to the API documentation. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection with examples from the API.
 Finally, provide at least one example client that uses this API explaining a bit what it is doing and how it is using the API.
 
 The purpose of this task is to get more familiar with what an API is. This will be helpful in describing your own API. Therefore, it is recommended to do this section after you have decided the topic of your project but before writing your API description.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -201,7 +201,7 @@ Amadeus APIs are classified as REST APIs and use JSON (JavaScript Object Notatio
 
 Travogram could be used as a great example client who is using Amadeus APIs (Site: [Travogram - Social Travel Planning & Sharing App](https://www.travogram.com/)). On its website, Travogram describes itself as “AI-powered super app where travelers discover, plan, book and post epic trips”. Its core function is allowing people to share and be inspired by real life trips that have been logged into Travogram. Shared trips can be used as templates for future trip bookings by users of the service.
 
-Travograms use of Amadeus APIs has been documented in a case study made by Amadeus (source: [Travel Share App: Trip Itinerary and Experiences, Travogram | Amadeus for Developers](https://developers.amadeus.com/blog/travel-experience-sharing-travogram)). This case study states Travogram using both the Enterprise Flights as well as Enterprice Hotel APIs. Travogram uses these two APIs to achieve an efficient booking engine, which allows people to share the content of their trip, including flight and hotel data, with others.
+Travogram's use of Amadeus APIs has been documented in a case study made by Amadeus (source: [Travel Share App: Trip Itinerary and Experiences, Travogram | Amadeus for Developers](https://developers.amadeus.com/blog/travel-experience-sharing-travogram)). This case study states Travogram uses both the Enterprise Flights and Enterprise Hotel APIs. Travogram uses these two APIs to achieve an efficient booking engine, which allows people to share the content of their trip, including flight and hotel data, with others.
 
 ---
 

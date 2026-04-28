@@ -9,8 +9,8 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
-In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP,  JSP or any other block script language).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
+<blockquote>
+In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP, JSP or any other block script language). All modifications made to the webpage must be done on the client side using JavaScript. Of course, you can use anchors (<a>) to load a new URL. Please, consider the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a> because it might cause problems to your client implementation. It is recommended to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
 
 In addition, must create an auxiliary service that interacts with your API (and possibly the client). More information in Exercise 4.
 
@@ -21,7 +21,7 @@ In addition, must create an auxiliary service that interacts with your API (and 
 <li>Implement a client that uses the project API</li>
 <li>Implement an auxiliary service that interacts with your API</li>
 </ul>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -32,9 +32,9 @@ In addition, must create an auxiliary service that interacts with your API (and 
 :heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 25 points)</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You can get a maximum of 25 points after completing this section. You can check more detailed assessment criteria in the Lovelace return box for Deadline 5. 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -50,11 +50,11 @@ You can get a maximum of 25 points after completing this section. You can check 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You must provide a description of the application. You must clarify which are the goals of the application and why a user would like to use this application. <strong>You must also state what is the functionality provided by the RESTful API used by this application.</strong>
 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -88,10 +88,10 @@ RESTful API functionality consumed by the client:
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Provide a use case diagram of your application. For each case, specify which is the API resource/s that cover the given functionality
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -153,9 +153,9 @@ Provide a use case diagram of your application. For each case, specify which is 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from <a href="https://zapier.com/blog/best-wireframe-tools/">https://zapier.com/blog/best-wireframe-tools/</a>. <a href="http://pencil.evolus.vn/Default.html">Pencil </a>is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -181,10 +181,10 @@ Draw a diagram of the client layout. Students can use any software they want to 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Draw the screen workflow of your client (show the possible screens that you can access from one specific screen, that is a hierarchy of screens)
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -220,7 +220,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <strong>The code repository must contain: </strong>
 <ol>
 	<li>The source code for the client application.&nbsp;</li>
@@ -238,7 +238,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
 </ol>
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
 <strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -289,11 +289,11 @@ Run and build scripts are provided via `npm` in the client project (`npm run dev
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
 
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -323,10 +323,10 @@ This architecture keeps non-core tasks (notification logging and sweep automatio
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 Provide a diagram that shows how the service communicates with other parts in the ecosystem.
 
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -342,7 +342,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
 </summary>
 
-<bloquote>
+<blockquote>
 <strong>The code repository must contain: </strong>
 <ol>
 	<li>The source code for the auxiliary service.&nbsp;</li>
@@ -360,7 +360,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 </ol>
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
 <strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
-</bloquote>
+</blockquote>
 
 </details>
 
@@ -377,7 +377,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 :pencil: AI-assisted development tools were used during this deliverable:
 - **Cursor AI assistant** was used to accelerate implementation of parts of the React client and auxiliary service scaffolding, and to speed up refactoring iterations.
-- **ChatGPT/GPT models (GPT-5.4)** were used as support for debugging, API integration checks, and clarifying library usage patterns.
+- **ChatGPT/GPT models** were used as support for debugging, API integration checks, and clarifying library usage patterns.
 
 All generated suggestions were manually reviewed, adapted, and validated against project requirements before being committed.
 
