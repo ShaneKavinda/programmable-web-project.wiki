@@ -65,9 +65,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+One important part of the API, that should be improved if the system was development towards an actual working booking solution, is the payment functionality. The current payment system is made to mimic a E-commerce payment system and accepts any 16-digit number as credit card number and any 3-digit number as security code. The system doesn't actually do any verification or processing for the payment. To develop towards a "production ready" system the payment verification should be changed to a proper payment processing.
 
-
-:pencil2: *Write here your text*
+Another improvement could be implementing some kind of a authentication function to the client. Currently the admin API-key is a static key that is directly placed in to a corresponding field in the client to access admin functions. A better way to handle this would be some kind of login function in the client which would issue a correct kind of API-key to match the users privileges.
 
 ---
 
