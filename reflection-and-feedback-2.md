@@ -107,7 +107,9 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-The project as whole introduced a lot of new knowledge. I was the most inexperienced developer from our group when it came to building APIs. Before the course I had a general idea what APIs were used for and what the core idea behind them was, but completing this project required a much more in depth knowledge about how they function. The main difficulty while doing my project work was conceptualising the whole functionality of the system. Since different people completed different parts of the business logic it was at times hard to keep up with what had changed and how certain parts of the system worked. On the other hand creating API functionality was 
+The project as whole introduced a lot of new knowledge. I was the most inexperienced developer from our group when it came to building APIs. Before the course I had a general idea what APIs were used for and what the core idea behind them was, but completing this project required a much more in depth knowledge about how they function. The main difficulty while doing my part of the project work was conceptualising the whole functionality of the system. Since different people completed different parts of the business logic it was at times hard to keep up with what had changed and how certain parts of the system worked. The cloud deployment and security features around it also required some deep thinking.
+
+On the other hand creating the API function code was easier than expected. Creating and adding endpoints to the system was straight forward after the initial design ahd been agreed up on.
 
 ---
 
@@ -127,7 +129,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+The course provided good knowledge about creating and using APIs as well as the theory behind REST API. The deliverable exercises were a good way to get a grasp of the concepts in practice, especially for someone who had limited experience with APIs beforehand. The project work on the otherhand were good for conceptualizing the entire system including all of it's components. The project had a good structure guided by the deliverables and the wiki page, that allowed the group to expand the project throughout the course.
 
 ---
 
