@@ -86,8 +86,7 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-
-:pencil2: *Write here your text*
+The overall project defining could've been better especially in the beginning of the project. Our initial project scope was too wide and it was scaled down after the first meeting. This was done so the project could better focus on the core API functionality. Also defining the tasks and responsibilities of each of the members was at times challenging. We began assigning tasks to different members by using an online organizing software called Trello. It was used actively at the start of the project to keep track of the tasks and their handlers, but it wasn't maintained actively throughout the project.
 
 ---
 
