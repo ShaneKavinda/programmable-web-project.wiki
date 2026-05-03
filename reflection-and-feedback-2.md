@@ -107,7 +107,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+The project as whole introduced a lot of new knowledge. I was the most inexperienced developer from our group when it came to building APIs. Before the course I had a general idea what APIs were used for and what the core idea behind them was, but completing this project required a much more in depth knowledge about how they function. The main difficulty while doing my project work was conceptualising the whole functionality of the system. Since different people completed different parts of the business logic it was at times hard to keep up with what had changed and how certain parts of the system worked. On the other hand creating API functionality was 
 
 ---
 
