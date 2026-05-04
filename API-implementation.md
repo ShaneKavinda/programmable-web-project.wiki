@@ -231,6 +231,8 @@ The system aims for statelessness by having each request contain all necessary i
 
 Using predictable URLs for the resources, standard HTTP semantics and JSON format also aim to provide an intuitive system that is connective.
 
+Connectedness is also supported with hypermedia-style `_links` fields in flight and booking responses. For example, a booking response includes links to itself, its related flight, the payment endpoint, update action and cancel action. A flight response includes links to itself, flight search, booking creation and seat availability check. This helps clients discover related resources and possible next actions from the response.
+
 ---
 
 ## Extras

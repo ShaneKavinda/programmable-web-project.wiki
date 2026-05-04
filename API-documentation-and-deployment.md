@@ -97,7 +97,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-![Flight System Database Diagram](uploads/System_architecture.png)
+![Flight System Database Diagram](uploads/deployment-diagram.png)
 
 ---
 
@@ -117,13 +117,20 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-|**Component** | **Description** | **Purpose** | **Possible alternatives** |
+The API was deployed on an AWS EC2 virtual machine using Docker Compose. The deployment contains separate services for PostgreSQL, the Flask API, Nginx, and the notification auxiliary service. The project `README.md` contains the required deployment instructions: components to install, environment setup, Docker Compose deployment commands, database migration/population commands, log monitoring commands, and test commands.
+
+|**Component / tool** | **Description** | **Purpose** | **Possible alternatives** |
 |:-------------------------:|:--------------:|:--------------:|:--------------:|
-| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | This component provides users with an intuitive UI and allows for easy testing of the system | Plain HTML/JavaScript, Vue, Angular, or a mobile client |
-| Ticket management system | Backend service which handles API communication, flight bookings, tickets, payments, users and notification log proxying | This component provides the main backend logic for the system to function | Django REST Framework, FastAPI, Spring Boot, or Node.js/Express |
-| Database | Main database for storing information about flights, bookings, tickets and users | This component provides the data layer for the system | MySQL, MariaDB, SQLite, or another relational database |
-| Notification auxiliary service | Auxiliary service for maintaining logs about system events and running scheduled cleanup tasks | This component provides logging functionality accessible with admin API key | Message queue worker, serverless function, Celery worker, or integrated backend module |
-| Local database | A local database for storing the logs created by auxiliary service | This component provides a way to store the log data created by the notification auxiliary service | PostgreSQL table, external logging service, file-based logs, or cloud logging storage |
+| AWS EC2 | Cloud virtual machine used for the deployment environment. | Provides a public cloud host where the API stack can run and be accessed through a public IP. | Azure VM, Google Compute Engine, local server |
+| Docker Compose | Multi-container deployment tool used in `ticket_management_system/docker-compose.yml`. | Starts and connects PostgreSQL, Flask/Gunicorn, Nginx, and the notification auxiliary service in one deployment environment. | Kubernetes, Podman Compose, manual service installation |
+| Nginx | Web server and reverse proxy configured in `ticket_management_system/nginx.conf`. | Exposes the backend on port 8080, serves static/Swagger files, handles CORS settings, and forwards API requests to Gunicorn. | Apache, Caddy, Traefik |
+| Gunicorn | WSGI application server configured in `ticket_management_system/gunicorn_config.py`. | Runs the Flask API in a production-style application server behind Nginx. | uWSGI, Waitress, mod_wsgi |
+| Ticket management system | Flask backend service which handles API communication, flight bookings, tickets, payments, users and notification log proxying. | Provides the main backend logic for the system to function. | Django REST Framework, FastAPI, Spring Boot, Node.js/Express |
+| PostgreSQL database | Main database container for storing information about flights, bookings, tickets and users. | Provides the persistent relational data layer for the main API. | MySQL, MariaDB, SQLite, another relational database |
+| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | Provides users with an intuitive UI and allows for easy testing of the system. | Plain HTML/JavaScript, Vue, Angular, mobile client |
+| Notification auxiliary service | Separate Flask service for notification logs and scheduled cleanup tasks. | Maintains booking event logs and runs the unpaid-booking/past-flight sweep job. | Message queue worker, serverless function, Celery worker, integrated backend module |
+| Local auxiliary database / volume | SQLite-backed Docker volume used by the auxiliary service. | Stores notification log data separately from the main database. | PostgreSQL table, external logging service, file-based logs, cloud logging storage |
+| Docker health checks and logs | Health checks and `restart: always` are configured in Docker Compose. Logs are available through `docker compose logs`. | Provides basic monitoring and control for the deployed services. | Supervisor, systemd, cloud monitoring tools |
 
 
 ---
