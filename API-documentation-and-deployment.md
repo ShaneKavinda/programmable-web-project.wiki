@@ -97,7 +97,15 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-![Flight System Database Diagram](uploads/deployment-diagram.png)
+![Production deployment architecture diagram](uploads/deployment-diagram.png)
+
+---
+
+The API was deployed on an AWS EC2 virtual machine using Docker Compose. **Local development** uses the same `ticket_management_system/docker-compose.yml` on a developer machine: the API is available at `http://localhost:8080` (Nginx mapped to host port 8080), and the React client runs separately (default Vite port 5173) with `VITE_API_BASE_URL` pointing at that API, as documented in the project `README.md`. **Production** runs the same multi-container layout on EC2 so the API can be reached on the instance public IP using the same port mapping. The deployment contains separate services for PostgreSQL, the Flask API, Nginx, and the notification auxiliary service. The `README.md` contains the required deployment instructions: components to install, environment setup, Docker Compose deployment commands, database migration/population commands, log monitoring commands, and test commands.
+
+**Web server and application server:** **Nginx** is used at the edge because it handles client connections efficiently, serves static content and Swagger-related files, and reverse-proxies dynamic API traffic to the application server. **Gunicorn** runs Flask as a production **WSGI** server (worker-based concurrency), which is the usual alternative to Flask’s development server. Configuration lives in `ticket_management_system/nginx.conf` and `ticket_management_system/gunicorn_config.py`.
+
+**Monitoring and control:** Docker Compose configures `restart: always` and a **health check** for each long-running service. Unhealthy or crashed containers are detected and restarted by Docker; `docker compose logs` is used to inspect service output and diagnose failures (the stack does not use Supervisor because process lifecycle is handled per container).
 
 ---
 
@@ -117,21 +125,17 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-The API was deployed on an AWS EC2 virtual machine using Docker Compose. The deployment contains separate services for PostgreSQL, the Flask API, Nginx, and the notification auxiliary service. The project `README.md` contains the required deployment instructions: components to install, environment setup, Docker Compose deployment commands, database migration/population commands, log monitoring commands, and test commands.
-
-|**Component / tool** | **Description** | **Purpose** | **Possible alternatives** |
-|:-------------------------:|:--------------:|:--------------:|:--------------:|
-| AWS EC2 | Cloud virtual machine used for the deployment environment. | Provides a public cloud host where the API stack can run and be accessed through a public IP. | Azure VM, Google Compute Engine, local server |
-| Docker Compose | Multi-container deployment tool used in `ticket_management_system/docker-compose.yml`. | Starts and connects PostgreSQL, Flask/Gunicorn, Nginx, and the notification auxiliary service in one deployment environment. | Kubernetes, Podman Compose, manual service installation |
-| Nginx | Web server and reverse proxy configured in `ticket_management_system/nginx.conf`. | Exposes the backend on port 8080, serves static/Swagger files, handles CORS settings, and forwards API requests to Gunicorn. | Apache, Caddy, Traefik |
-| Gunicorn | WSGI application server configured in `ticket_management_system/gunicorn_config.py`. | Runs the Flask API in a production-style application server behind Nginx. | uWSGI, Waitress, mod_wsgi |
-| Ticket management system | Flask backend service which handles API communication, flight bookings, tickets, payments, users and notification log proxying. | Provides the main backend logic for the system to function. | Django REST Framework, FastAPI, Spring Boot, Node.js/Express |
-| PostgreSQL database | Main database container for storing information about flights, bookings, tickets and users. | Provides the persistent relational data layer for the main API. | MySQL, MariaDB, SQLite, another relational database |
-| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | Provides users with an intuitive UI and allows for easy testing of the system. | Plain HTML/JavaScript, Vue, Angular, mobile client |
+|**Component / tool** | **Description** | **Purpose** |                              **Possible alternatives**                              |
+|:-------------------------:|:--------------:|:--------------:|:-----------------------------------------------------------------------------------:|
+| AWS EC2 | Cloud virtual machine used for the deployment environment. | Provides a public cloud host where the API stack can run and be accessed through a public IP. |                    Azure VM, Google Compute Engine, local server                    |
+| Docker Compose | Multi-container deployment tool used in `ticket_management_system/docker-compose.yml`. | Starts and connects PostgreSQL, Flask/Gunicorn, Nginx, and the notification auxiliary service in one deployment environment. |               Kubernetes, Podman Compose, manual service installation               |
+| Nginx | Web server and reverse proxy configured in `ticket_management_system/nginx.conf`. | Exposes the backend on port 8080, serves static/Swagger files, handles CORS settings, and forwards API requests to Gunicorn. |                               Apache, Caddy, Traefik                                |
+| Gunicorn | WSGI application server configured in `ticket_management_system/gunicorn_config.py`. | Runs the Flask API in a production-style application server behind Nginx. |                              uWSGI, Waitress, mod_wsgi                              |
+| Ticket management system | Flask backend service which handles API communication, flight bookings, tickets, payments, users and notification log proxying. | Provides the main backend logic for the system to function. |            Django REST Framework, FastAPI, Spring Boot, Node.js/Express             |
+| PostgreSQL database | Main database container for storing information about flights, bookings, tickets and users. | Provides the persistent relational data layer for the main API. |                 MySQL, MariaDB, SQLite, another relational database                 |
+| Flight Client App | Web client for the Flight Management System API, implemented with React + Vite + TypeScript + MUI. | Provides users with an intuitive UI and allows for easy testing of the system. |                 Plain HTML/JavaScript, Vue, Angular, mobile client                  |
 | Notification auxiliary service | Separate Flask service for notification logs and scheduled cleanup tasks. | Maintains booking event logs and runs the unpaid-booking/past-flight sweep job. | Message queue worker, serverless function, Celery worker, integrated backend module |
-| Local auxiliary database / volume | SQLite-backed Docker volume used by the auxiliary service. | Stores notification log data separately from the main database. | PostgreSQL table, external logging service, file-based logs, cloud logging storage |
-| Docker health checks and logs | Health checks and `restart: always` are configured in Docker Compose. Logs are available through `docker compose logs`. | Provides basic monitoring and control for the deployed services. | Supervisor, systemd, cloud monitoring tools |
-
+| Local auxiliary database / volume | SQLite-backed Docker volume used by the auxiliary service. | Stores notification log data separately from the main database. |   MongoDB table, external logging service, file-based logs, cloud logging storage   |
 
 ---
 
