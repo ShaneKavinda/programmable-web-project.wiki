@@ -105,7 +105,7 @@ The API was deployed on an AWS EC2 virtual machine using Docker Compose. **Local
 
 **Web server and application server:** **Nginx** is used at the edge because it handles client connections efficiently, serves static content and Swagger-related files, and reverse-proxies dynamic API traffic to the application server. **Gunicorn** runs Flask as a production **WSGI** server (worker-based concurrency), which is the usual alternative to Flask’s development server. Configuration lives in `ticket_management_system/nginx.conf` and `ticket_management_system/gunicorn_config.py`.
 
-**Monitoring and control:** Docker Compose configures `restart: always` and a **health check** for each long-running service. Unhealthy or crashed containers are detected and restarted by Docker; `docker compose logs` is used to inspect service output and diagnose failures (the stack does not use Supervisor because process lifecycle is handled per container).
+**Monitoring and control:** Docker Compose configures `restart: always` and a **health check** for each long-running service. Unhealthy or crashed containers are detected and restarted by Docker; `docker compose logs` is used to inspect service output and diagnose failures.
 
 ---
 
