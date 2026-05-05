@@ -136,8 +136,8 @@ Flights table includes a unique ID assigned to the given flight. The flight code
 |      flight_code       |    varchar     |                  -                  |       Code (Ex: AY123)       |           -           |             -              | 
 |   origin_airport       |    varchar     |                  -                  |      Departure location      |           -           |             -   			| 
 | destination_airport    |    varchar     |                  -                  |       Arrival location       |           -           |             -     			| 
-|     departure_time     |   timestamp    |                  -                  |        Departure time        |           -           |             -   			| 
-|      arrival_time      |   timestamp    |                  -                  |         Arrival time         |           -           |             -     			| 
+|     departure_time     |   timestamp    |                  -                  |   Predefined departure time  |           -           |             -   			| 
+|      arrival_time      |   timestamp    |                  -                  |   Predefined arrival time    |           -           |             -     			| 
 |       base_price       |    decimal     |                  -                  |  Starting price for ticket   |           -           |             -              | 
 |         status         |    enum        | 'active','inactive','started','en_route','landed', 'cancelled','delayed' |    Current flight status     | Default: 'active'     |    -              | 
 |       created_at       |   timestamp    |                  -                  |  Flight data creation date   |           -           |             -              | 
