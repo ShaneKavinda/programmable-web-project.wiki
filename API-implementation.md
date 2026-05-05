@@ -315,10 +315,10 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-For caching, flask_caching library was used. To demonstrate caching, GET /api/flights/airports route was chosen. The cache expiration time was chosen as 50 seconds for demonstration purposes. In a real world scenario, the cache expiration could be set to a much higher value since such information do not change that often. 
+For caching, flask_caching library was used. To demonstrate caching, GET /api/flights/airports route was chosen as API responses from other routes would constantly change depending on which user is requesting. Since the users are interacting with the system and their data constantly changes, master data that will not change as often was deemed more suitable to demonstrate caching. The cache expiration time was chosen as 50 seconds for demonstration purposes. In a real-world scenario, the cache expiration could be set to a much higher value since such information do not change that often. 
 
 performance comparison (response times are compared for the route /api/flights/airports):
-- without caching : 15-20ms
+- without caching: 15-20ms
 - with caching: 7-8ms
 
 ### Authentication
