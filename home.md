@@ -7,4 +7,4 @@
 | Evaluation mode ||
 | API repo | https://github.com/ShaneKavinda/programmable-web-project/tree/main/ticket_management_system |
 | Client Repo | https://github.com/ShaneKavinda/programmable-web-project/tree/main/flight-client-app |
-| Auxiliary service repo ||
+| Auxiliary service repo | https://github.com/ShaneKavinda/programmable-web-project/tree/main/notification-auxiliary-service |
